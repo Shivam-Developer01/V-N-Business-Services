@@ -27,8 +27,24 @@ router.get('/health', (req, res) => {
  * POST /api/enquiries
  */
 router.post('/enquiries', enquiryRateLimiter, validateEnquiry, async (req, res, next) => {
+  const dbStatus = getDBStatus();
+  console.log('[Enquiry Stage]', {
+    stage: 'REQUEST_RECEIVED',
+    method: 'POST',
+    path: '/api/enquiries',
+    serviceId: req.body?.serviceId || 'unknown',
+    databaseState: dbStatus.state,
+    isDatabaseConnected: dbStatus.isConnected,
+  });
+
   try {
     const data = req.sanitizedEnquiry;
+
+    console.log('[Enquiry Stage]', {
+      stage: 'SERVICE_VALIDATED',
+      serviceName: data.serviceName,
+      serviceCategory: data.serviceCategory,
+    });
 
     // Save to database with collision-resistant ticket ID retry logic
     let savedEnquiry = null;
@@ -39,6 +55,12 @@ router.post('/enquiries', enquiryRateLimiter, validateEnquiry, async (req, res, 
       attempts++;
       const ticketId = generateTicketId();
 
+      console.log('[Enquiry Stage]', {
+        stage: 'MODEL_INITIALIZED',
+        attempt: attempts,
+        ticketId,
+      });
+
       try {
         const enquiryDoc = new Enquiry({
           ...data,
@@ -47,13 +69,32 @@ router.post('/enquiries', enquiryRateLimiter, validateEnquiry, async (req, res, 
           notificationStatus: 'PENDING',
         });
 
+        console.log('[Enquiry Stage]', {
+          stage: 'SAVE_STARTED',
+          ticketId,
+          attempt: attempts,
+        });
+
         savedEnquiry = await enquiryDoc.save();
+
+        console.log('[Enquiry Stage]', {
+          stage: 'SAVE_SUCCEEDED',
+          ticketId: savedEnquiry.ticketId,
+        });
       } catch (err) {
         // If duplicate ticket ID collision (E11000), retry with new suffix
         if (err.code === 11000 && err.keyPattern?.ticketId && attempts < maxAttempts) {
           console.warn(`[Enquiry] Collision detected for ticket ID ${ticketId}. Retrying attempt ${attempts + 1}...`);
           continue;
         }
+
+        console.error('[Enquiry Stage]', {
+          stage: 'SAVE_FAILED',
+          attempt: attempts,
+          errorName: err.name,
+          errorMessage: err.message,
+          errorCode: err.code,
+        });
         throw err;
       }
     }
