@@ -34,7 +34,8 @@ app.use(
         'http://127.0.0.1:8080',
       ];
 
-      if (allowedOrigins.includes(origin)) {
+      // Allow same-origin, configured origin, or vercel preview domains if applicable
+      if (allowedOrigins.includes(origin) || (origin && origin.endsWith('.vercel.app'))) {
         return callback(null, true);
       }
       return callback(new Error('CORS access blocked by policy.'));

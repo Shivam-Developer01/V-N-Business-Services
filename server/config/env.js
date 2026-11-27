@@ -4,7 +4,7 @@ dotenv.config();
 export const env = {
   PORT: process.env.PORT || 8080,
   NODE_ENV: process.env.NODE_ENV || 'development',
-  MONGODB_URI: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/vn_business_services',
+  MONGODB_URI: process.env.MONGODB_URI || '',
   CLIENT_ORIGIN: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   BUSINESS_EMAIL: process.env.BUSINESS_EMAIL || 'studyshivam01@gmail.com',
   EMAIL_FROM: process.env.EMAIL_FROM || '"V & N Business Services" <studyshivam01@gmail.com>',
