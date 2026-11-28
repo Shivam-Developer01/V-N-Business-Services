@@ -3,6 +3,11 @@ import { Link } from 'react-router-dom';
 import { serviceCategories } from '../../config/servicesData';
 import { siteConfig } from '../../config/siteConfig';
 import { WhatsAppButton } from '../../components/WhatsAppButton/WhatsAppButton';
+import constructionMainImg from '../../assets/homepage/construction-main.jpeg';
+import constructionSuppImg from '../../assets/homepage/construction-supporting.jpg';
+import licensingMainImg from '../../assets/homepage/licensing-main.jpg';
+import hrMainImg from '../../assets/homepage/hr-main.jpg';
+import hrSuppImg from '../../assets/homepage/hr-supporting.jpg';
 import './Home.css';
 
 export function Home() {
@@ -43,6 +48,21 @@ export function Home() {
               </div>
             </div>
           </div>
+
+          <div className="hero-visual">
+            <div className="hero-image-wrapper">
+              <img
+                src={constructionMainImg}
+                alt="Building construction site with active cranes and scaffolding"
+                className="hero-image"
+                loading="eager"
+              />
+              <div className="hero-visual-badge">
+                <span className="hero-badge-icon" aria-hidden="true">🏗️</span>
+                <span className="hero-badge-text">Technical &amp; Site Consultancy</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -60,118 +80,207 @@ export function Home() {
           <div className="home-divisions-grid">
             {/* Category A Card */}
             <div className="home-division-card">
-              <div className="division-card-header">
-                <div className="division-letter-badge">{catA.letter}</div>
-                <span className="division-active-badge">Active Service</span>
+              <div className="division-card-media">
+                <img
+                  src={constructionMainImg}
+                  alt="Construction and structural engineering consultancy"
+                  className="division-card-img"
+                  loading="lazy"
+                />
               </div>
-              <h3 className="division-card-title">{catA.title}</h3>
-              <p className="division-card-desc">{catA.description}</p>
-              
-              <div className="division-items-preview">
-                <span className="preview-label">Included Services:</span>
-                <ul className="preview-list">
-                  {catA.items.map((item) => (
-                    <li key={item.id} className="preview-item">
-                      <span className="bullet-dot" aria-hidden="true">•</span>
-                      <Link to={item.path} className="preview-item-link">
-                        {item.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <div className="division-card-body">
+                <div className="division-card-header">
+                  <div className="division-letter-badge">{catA.letter}</div>
+                  <span className="division-active-badge">Active Service</span>
+                </div>
+                <h3 className="division-card-title">{catA.title}</h3>
+                <p className="division-card-desc">{catA.description}</p>
+                
+                <div className="division-items-preview">
+                  <span className="preview-label">Included Services:</span>
+                  <ul className="preview-list">
+                    {catA.items.map((item) => (
+                      <li key={item.id} className="preview-item">
+                        <span className="bullet-dot" aria-hidden="true">•</span>
+                        <Link to={item.path} className="preview-item-link">
+                          {item.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              <div className="division-card-footer">
-                <Link to="/services#construction-technical" className="btn btn-primary btn-sm">
-                  Browse Technical Catalogue &rarr;
-                </Link>
+                <div className="division-card-footer">
+                  <Link to="/services#construction-technical" className="btn btn-primary btn-sm">
+                    Browse Technical Catalogue &rarr;
+                  </Link>
+                </div>
               </div>
             </div>
 
             {/* Category B Card */}
             <div className="home-division-card">
-              <div className="division-card-header">
-                <div className="division-letter-badge">{catB.letter}</div>
-                <span className="division-active-badge">Active Service</span>
+              <div className="division-card-media">
+                <img
+                  src={licensingMainImg}
+                  alt="Statutory and municipal licensing documentation"
+                  className="division-card-img"
+                  loading="lazy"
+                />
               </div>
-              <h3 className="division-card-title">{catB.title}</h3>
-              <p className="division-card-desc">{catB.description}</p>
-              
-              <div className="division-items-preview">
-                <span className="preview-label">Included Licences &amp; Permissions:</span>
-                <ul className="preview-list">
-                  <li className="preview-item">
-                    <span className="bullet-dot" aria-hidden="true">•</span>
-                    <Link to="/services/municipal-licences" className="preview-item-link">
-                      Municipal Licences (MCD, MCG, MCF)
-                    </Link>
-                  </li>
-                  <li className="preview-item">
-                    <span className="bullet-dot" aria-hidden="true">•</span>
-                    <Link to="/services/pollution-control" className="preview-item-link">
-                      Pollution-Control Permissions (DPCC, HSPCB)
-                    </Link>
-                  </li>
-                  <li className="preview-item">
-                    <span className="bullet-dot" aria-hidden="true">•</span>
-                    <Link to="/services/factory-licence" className="preview-item-link">
-                      Factory Licence
-                    </Link>
-                  </li>
-                  <li className="preview-item">
-                    <span className="bullet-dot" aria-hidden="true">•</span>
-                    <Link to="/services/labour-licence" className="preview-item-link">
-                      Labour / Contract Labour Licence
-                    </Link>
-                  </li>
-                  <li className="preview-item">
-                    <span className="bullet-dot" aria-hidden="true">•</span>
-                    <Link to="/services/shops-establishments" className="preview-item-link">
-                      Shops and Establishments Registration
-                    </Link>
-                  </li>
-                  <li className="preview-item">
-                    <span className="bullet-dot" aria-hidden="true">•</span>
-                    <Link to="/services/trade-licence" className="preview-item-link">
-                      Trade Licence
-                    </Link>
-                  </li>
-                </ul>
-              </div>
+              <div className="division-card-body">
+                <div className="division-card-header">
+                  <div className="division-letter-badge">{catB.letter}</div>
+                  <span className="division-active-badge">Active Service</span>
+                </div>
+                <h3 className="division-card-title">{catB.title}</h3>
+                <p className="division-card-desc">{catB.description}</p>
+                
+                <div className="division-items-preview">
+                  <span className="preview-label">Included Licences &amp; Permissions:</span>
+                  <ul className="preview-list">
+                    <li className="preview-item">
+                      <span className="bullet-dot" aria-hidden="true">•</span>
+                      <Link to="/services/municipal-licences" className="preview-item-link">
+                        Municipal Licences (MCD, MCG, MCF)
+                      </Link>
+                    </li>
+                    <li className="preview-item">
+                      <span className="bullet-dot" aria-hidden="true">•</span>
+                      <Link to="/services/pollution-control" className="preview-item-link">
+                        Pollution-Control Permissions (DPCC, HSPCB)
+                      </Link>
+                    </li>
+                    <li className="preview-item">
+                      <span className="bullet-dot" aria-hidden="true">•</span>
+                      <Link to="/services/factory-licence" className="preview-item-link">
+                        Factory Licence
+                      </Link>
+                    </li>
+                    <li className="preview-item">
+                      <span className="bullet-dot" aria-hidden="true">•</span>
+                      <Link to="/services/labour-licence" className="preview-item-link">
+                        Labour / Contract Labour Licence
+                      </Link>
+                    </li>
+                    <li className="preview-item">
+                      <span className="bullet-dot" aria-hidden="true">•</span>
+                      <Link to="/services/shops-establishments" className="preview-item-link">
+                        Shops and Establishments Registration
+                      </Link>
+                    </li>
+                    <li className="preview-item">
+                      <span className="bullet-dot" aria-hidden="true">•</span>
+                      <Link to="/services/trade-licence" className="preview-item-link">
+                        Trade Licence
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
 
-              <div className="division-card-footer">
-                <Link to="/services#licensing-compliance" className="btn btn-primary btn-sm">
-                  Browse Licensing Catalogue &rarr;
-                </Link>
+                <div className="division-card-footer">
+                  <Link to="/services#licensing-compliance" className="btn btn-primary btn-sm">
+                    Browse Licensing Catalogue &rarr;
+                  </Link>
+                </div>
               </div>
             </div>
 
             {/* Category C Card */}
             <div className="home-division-card">
-              <div className="division-card-header">
-                <div className="division-letter-badge">{catC.letter}</div>
-                <span className="division-active-badge">Active Service</span>
+              <div className="division-card-media">
+                <img
+                  src={hrMainImg}
+                  alt="Human Resources and corporate workforce interface"
+                  className="division-card-img"
+                  loading="lazy"
+                />
               </div>
-              <h3 className="division-card-title">{catC.title}</h3>
-              <p className="division-card-desc">{catC.description}</p>
-              
-              <div className="division-items-preview">
-                <span className="preview-label">Workforce &amp; Corporate Advisory:</span>
-                <ul className="preview-list">
-                  {catC.items.map((item) => (
-                    <li key={item.id} className="preview-item">
-                      <span className="bullet-dot" aria-hidden="true">•</span>
-                      <Link to={item.path} className="preview-item-link">
-                        {item.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <div className="division-card-body">
+                <div className="division-card-header">
+                  <div className="division-letter-badge">{catC.letter}</div>
+                  <span className="division-active-badge">Active Service</span>
+                </div>
+                <h3 className="division-card-title">{catC.title}</h3>
+                <p className="division-card-desc">{catC.description}</p>
+                
+                <div className="division-items-preview">
+                  <span className="preview-label">Workforce &amp; Corporate Advisory:</span>
+                  <ul className="preview-list">
+                    {catC.items.map((item) => (
+                      <li key={item.id} className="preview-item">
+                        <span className="bullet-dot" aria-hidden="true">•</span>
+                        <Link to={item.path} className="preview-item-link">
+                          {item.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              <div className="division-card-footer">
-                <Link to="/services#hr-advisory" className="btn btn-primary btn-sm">
-                  Browse HR &amp; Advisory Catalogue &rarr;
+                <div className="division-card-footer">
+                  <Link to="/services#hr-advisory" className="btn btn-primary btn-sm">
+                    Browse HR &amp; Advisory Catalogue &rarr;
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* C. Supporting Practice Highlights (Construction & HR) */}
+      <section className="section home-highlights-section" id="practice-highlights">
+        <div className="container">
+          <div className="section-header text-center">
+            <span className="section-eyebrow">Practical Execution</span>
+            <h2 className="section-title">Specialised Focus &amp; Industry Alignment</h2>
+            <p className="section-description mx-auto">
+              Bridging technical on-site project oversight with streamlined statutory compliance and workforce planning.
+            </p>
+          </div>
+
+          <div className="home-highlights-grid">
+            {/* Supporting Construction Block */}
+            <div className="highlight-card">
+              <div className="highlight-media">
+                <img
+                  src={constructionSuppImg}
+                  alt="Heavy crane lifting structural panel on industrial construction site"
+                  className="highlight-img"
+                  loading="lazy"
+                />
+              </div>
+              <div className="highlight-content">
+                <span className="highlight-tag">Construction &amp; Technical Scope</span>
+                <h3 className="highlight-title">Structural Oversight &amp; Site Assessment</h3>
+                <p className="highlight-desc">
+                  Providing advisory on civil engineering milestones, structural safety checks, and technical documentation required before commencing commercial renovations or industrial expansions.
+                </p>
+                <Link to="/services#construction-technical" className="highlight-link">
+                  Learn more about Construction Consultancy &rarr;
+                </Link>
+              </div>
+            </div>
+
+            {/* Supporting HR Block */}
+            <div className="highlight-card">
+              <div className="highlight-media">
+                <img
+                  src={hrSuppImg}
+                  alt="Human resources recruitment hiring and workforce management infographic"
+                  className="highlight-img"
+                  loading="lazy"
+                />
+              </div>
+              <div className="highlight-content">
+                <span className="highlight-tag">HR &amp; Business Advisory Scope</span>
+                <h3 className="highlight-title">Workforce Structuring &amp; Policy Guidance</h3>
+                <p className="highlight-desc">
+                  Supporting commercial teams with human resource frameworks, recruitment workflows, and statutory workplace compliance standards tailored to growing enterprises.
+                </p>
+                <Link to="/services#hr-advisory" className="highlight-link">
+                  Learn more about Advisory Services &rarr;
                 </Link>
               </div>
             </div>
