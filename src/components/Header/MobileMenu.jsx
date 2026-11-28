@@ -3,6 +3,7 @@ import { NavLink, Link } from 'react-router-dom';
 import { serviceCategories } from '../../config/servicesData';
 import { siteConfig } from '../../config/siteConfig';
 import { WhatsAppButton } from '../WhatsAppButton/WhatsAppButton';
+import logoImg from '../../assets/logo.jpeg';
 import './MobileMenu.css';
 
 export function MobileMenu({ isOpen, onClose }) {
@@ -54,8 +55,11 @@ export function MobileMenu({ isOpen, onClose }) {
         {/* Drawer Header */}
         <div className="mobile-drawer-header">
           <div className="mobile-brand">
-            <span className="mobile-brand-title">{siteConfig.companyName}</span>
-            <span className="mobile-brand-tagline">Consultancy & Advisory</span>
+            <img src={logoImg} alt={siteConfig.companyName} className="mobile-brand-logo" />
+            <div className="mobile-brand-text">
+              <span className="mobile-brand-title">{siteConfig.companyName}</span>
+              <span className="mobile-brand-tagline">Consultancy & Advisory</span>
+            </div>
           </div>
           <button
             type="button"

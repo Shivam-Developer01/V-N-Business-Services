@@ -1,4 +1,4 @@
-import rateLimit from 'express-rate-limit';
+import rateLimit from "express-rate-limit";
 
 /**
  * Rate limiter for public enquiry submissions
@@ -8,12 +8,15 @@ export const enquiryRateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: process.env.RATE_LIMIT_MAX
     ? parseInt(process.env.RATE_LIMIT_MAX, 10)
-    : (process.env.NODE_ENV === 'test' ? 500 : 60),
+    : process.env.NODE_ENV === "test"
+      ? 500
+      : 60,
   standardHeaders: true,
   legacyHeaders: false,
   message: {
     success: false,
-    message: 'Too many enquiry submissions from this connection. Please try again after 15 minutes or contact our Delhi office directly at 9354870783.',
+    message:
+      "Too many enquiry submissions from this connection. Please try again after 15 minutes or contact our Delhi office directly at 9716143484.",
   },
 });
 
@@ -25,12 +28,14 @@ export const poshRateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: process.env.POSH_RATE_LIMIT_MAX
     ? parseInt(process.env.POSH_RATE_LIMIT_MAX, 10)
-    : (process.env.NODE_ENV === 'test' ? 500 : 30),
+    : process.env.NODE_ENV === "test"
+      ? 500
+      : 30,
   standardHeaders: true,
   legacyHeaders: false,
   message: {
     success: false,
-    message: 'Too many follow-up requests received from this connection. Please try again after 15 minutes or connect directly with our advisory desk.',
+    message:
+      "Too many follow-up requests received from this connection. Please try again after 15 minutes or connect directly with our advisory desk.",
   },
 });
-

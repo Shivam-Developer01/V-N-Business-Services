@@ -1,27 +1,37 @@
 // Safe SMTP Verification Script
 // Tests transporter.verify() and sends ONE test verification email without exposing credentials.
 
-import nodemailer from 'nodemailer';
-import dotenv from 'dotenv';
+import nodemailer from "nodemailer";
+import dotenv from "dotenv";
 dotenv.config();
 
 async function verifySmtpDirect() {
-  console.log('[SMTP Verification] Starting verification...');
+  console.log("[SMTP Verification] Starting verification...");
   console.log(`[SMTP Verification] Host: ${process.env.SMTP_HOST}`);
   console.log(`[SMTP Verification] Port: ${process.env.SMTP_PORT}`);
   console.log(`[SMTP Verification] Secure: ${process.env.SMTP_SECURE}`);
-  console.log(`[SMTP Verification] Authenticating User: ${process.env.SMTP_USER ? process.env.SMTP_USER.replace(/(?<=.{3}).(?=.*@)/g, '*') : 'NOT SET'}`);
-  console.log(`[SMTP Verification] Target Business Recipient: ${process.env.BUSINESS_EMAIL}`);
+  console.log(
+    `[SMTP Verification] Authenticating User: ${process.env.SMTP_USER ? process.env.SMTP_USER.replace(/(?<=.{3}).(?=.*@)/g, "*") : "NOT SET"}`,
+  );
+  console.log(
+    `[SMTP Verification] Target Business Recipient: ${process.env.BUSINESS_EMAIL}`,
+  );
 
-  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
-    console.error('[SMTP Verification FAILED]: Missing required SMTP credentials.');
+  if (
+    !process.env.SMTP_HOST ||
+    !process.env.SMTP_USER ||
+    !process.env.SMTP_PASS
+  ) {
+    console.error(
+      "[SMTP Verification FAILED]: Missing required SMTP credentials.",
+    );
     process.exit(1);
   }
 
   const transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
-    port: parseInt(process.env.SMTP_PORT || '587', 10),
-    secure: process.env.SMTP_SECURE === 'true',
+    port: parseInt(process.env.SMTP_PORT || "587", 10),
+    secure: process.env.SMTP_SECURE === "true",
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS,
@@ -32,19 +42,29 @@ async function verifySmtpDirect() {
   });
 
   try {
-    console.log('[SMTP Verification] Testing connection and authentication via transporter.verify()...');
+    console.log(
+      "[SMTP Verification] Testing connection and authentication via transporter.verify()...",
+    );
     const verifySuccess = await transporter.verify();
-    console.log('✅ [SMTP Verification SUCCESS]: Server is ready to take our messages:', verifySuccess);
+    console.log(
+      "✅ [SMTP Verification SUCCESS]: Server is ready to take our messages:",
+      verifySuccess,
+    );
 
     // Send single test email to the designated business email
-    const recipient = 'studyshivam01@gmail.com';
-    console.log(`[SMTP Verification] Dispatching single test email to ${recipient} (CC: ${process.env.BUSINESS_EMAIL})...`);
+    const recipient = "vnbusinessservices@gmail.com";
+    console.log(
+      `[SMTP Verification] Dispatching single test email to ${recipient} (CC: ${process.env.BUSINESS_EMAIL})...`,
+    );
     const mailOptions = {
       from: `"V & N Business Services" <${process.env.SMTP_USER}>`,
       to: recipient,
-      cc: process.env.BUSINESS_EMAIL !== recipient ? process.env.BUSINESS_EMAIL : undefined,
+      cc:
+        process.env.BUSINESS_EMAIL !== recipient
+          ? process.env.BUSINESS_EMAIL
+          : undefined,
       replyTo: recipient,
-      subject: 'TEST — V & N Business Services SMTP Verification',
+      subject: "TEST — V & N Business Services SMTP Verification",
       text: `V & N BUSINESS SERVICES — SMTP VERIFICATION
 ==================================================
 This is an automated diagnostic test email for the V & N Business Services enquiry system.
@@ -62,24 +82,26 @@ This message confirms that Nodemailer SMTP transport was successfully validated.
   </div>
   <div style="padding:20px; color:#334155; line-height:1.6;">
     <p>This is a controlled diagnostic test to verify real SMTP email delivery for the Phase 4 enquiry notification workflow.</p>
-    <p><strong>Timestamp:</strong> ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} (IST)</p>
+    <p><strong>Timestamp:</strong> ${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} (IST)</p>
     <p><strong>Status:</strong> <span style="color:#16a34a; font-weight:bold;">Transport Verified &amp; Accepted</span></p>
     <p style="font-size:12px; color:#64748b; margin-top:20px; border-top:1px solid #e2e8f0; padding-top:12px;">
-      Office Address: 37 South Ganesh Nagar, Delhi &bull; Phone: +91 9354870783
+      Office Address: 37 South Ganesh Nagar, Delhi &bull; Phone: +91 9716143484
     </p>
   </div>
-</div>`
+</div>`,
     };
 
     const sendResult = await transporter.sendMail(mailOptions);
-    console.log('✅ [SMTP Test Email SUCCESS]: Message accepted for delivery!');
+    console.log("✅ [SMTP Test Email SUCCESS]: Message accepted for delivery!");
     console.log(`[SMTP Test Email] MessageId: ${sendResult.messageId}`);
     console.log(`[SMTP Test Email] Response: ${sendResult.response}`);
-    console.log(`[SMTP Test Email] Accepted recipients: ${JSON.stringify(sendResult.accepted)}`);
+    console.log(
+      `[SMTP Test Email] Accepted recipients: ${JSON.stringify(sendResult.accepted)}`,
+    );
 
     process.exit(0);
   } catch (err) {
-    console.error('❌ [SMTP Verification / Send FAILED]:', err.message);
+    console.error("❌ [SMTP Verification / Send FAILED]:", err.message);
     process.exit(1);
   }
 }

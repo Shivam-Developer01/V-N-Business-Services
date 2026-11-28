@@ -4,6 +4,7 @@ import { siteConfig } from '../../config/siteConfig';
 import { Navbar } from './Navbar';
 import { MobileMenu } from './MobileMenu';
 import { WhatsAppButton } from '../WhatsAppButton/WhatsAppButton';
+import logoImg from '../../assets/logo.jpeg';
 import './Header.css';
 
 export function Header() {
@@ -14,11 +15,7 @@ export function Header() {
       <div className="container header-container">
         {/* Brand Wordmark */}
         <Link to="/" className="brand-wordmark" aria-label="V & N Business Services Home">
-          <div className="brand-monogram" aria-hidden="true">
-            <span className="mono-v">V</span>
-            <span className="mono-amp">&amp;</span>
-            <span className="mono-n">N</span>
-          </div>
+          <img src={logoImg} alt={siteConfig.companyName} className="brand-logo-img" />
           <div className="brand-text">
             <span className="brand-name">{siteConfig.companyName}</span>
             <span className="brand-sub">Consultancy &amp; Advisory Services</span>

@@ -41,6 +41,20 @@
 
 .mobile-brand {
   display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.mobile-brand-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.mobile-brand-text {
+  display: flex;
   flex-direction: column;
 }
 

@@ -1,5 +1,5 @@
-import nodemailer from 'nodemailer';
-import { env } from '../config/env.js';
+import nodemailer from "nodemailer";
+import { env } from "../config/env.js";
 
 let transporter = null;
 
@@ -34,49 +34,49 @@ function getTransporter() {
  * HTML escaping helper to prevent XSS in email clients
  */
 function escapeHtml(str) {
-  if (typeof str !== 'string') return String(str ?? '');
+  if (typeof str !== "string") return String(str ?? "");
   return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
 
 const FIELD_LABEL_MAP = {
-  numberOfEmployees: 'Number of Employees',
-  payrollFrequency: 'Payroll Frequency',
-  currentPayrollArrangement: 'Current Payroll Arrangement',
-  jobTitleRole: 'Job Title / Target Role',
-  numberOfVacancies: 'Number of Vacancies',
-  hiringTimeline: 'Hiring Timeline',
-  jobLocation: 'Job Location',
-  departmentToAudit: 'Department to Audit',
-  departmentOther: 'Custom Department Specified',
-  auditType: 'Audit Type',
-  auditTypeOther: 'Custom Audit Type Specified',
-  organisationSize: 'Approximate Organisation Size',
-  policyRequirements: 'Policy Requirement',
-  policyOther: 'Custom Policy Requirement',
-  existingPolicyStatus: 'Existing Policy Status',
-  employeeCountRange: 'Employee Count Range',
-  numberOfPersonnel: 'Number of Personnel Required',
-  rolesSkillCategories: 'Required Roles / Skill Categories',
-  deploymentLocation: 'Deployment Location',
-  deploymentDuration: 'Expected Deployment Duration',
-  workArrangementShift: 'Work Arrangement / Shift',
-  agreementType: 'Agreement Type',
-  agreementTypeOther: 'Custom Agreement Type',
-  requestType: 'Request Nature',
-  partiesInvolved: 'Parties Involved',
-  desiredCompletionDate: 'Desired Completion Timeline',
-  propertyType: 'Property Type',
-  projectType: 'Project Nature / Scope',
-  approximateArea: 'Approximate Built-up / Plot Area',
-  projectLocation: 'Project Site Location',
-  stateJurisdiction: 'State / Territory Jurisdiction',
-  authority: 'Regulatory Body / Authority',
-  licenceType: 'Licence / Registration Type',
+  numberOfEmployees: "Number of Employees",
+  payrollFrequency: "Payroll Frequency",
+  currentPayrollArrangement: "Current Payroll Arrangement",
+  jobTitleRole: "Job Title / Target Role",
+  numberOfVacancies: "Number of Vacancies",
+  hiringTimeline: "Hiring Timeline",
+  jobLocation: "Job Location",
+  departmentToAudit: "Department to Audit",
+  departmentOther: "Custom Department Specified",
+  auditType: "Audit Type",
+  auditTypeOther: "Custom Audit Type Specified",
+  organisationSize: "Approximate Organisation Size",
+  policyRequirements: "Policy Requirement",
+  policyOther: "Custom Policy Requirement",
+  existingPolicyStatus: "Existing Policy Status",
+  employeeCountRange: "Employee Count Range",
+  numberOfPersonnel: "Number of Personnel Required",
+  rolesSkillCategories: "Required Roles / Skill Categories",
+  deploymentLocation: "Deployment Location",
+  deploymentDuration: "Expected Deployment Duration",
+  workArrangementShift: "Work Arrangement / Shift",
+  agreementType: "Agreement Type",
+  agreementTypeOther: "Custom Agreement Type",
+  requestType: "Request Nature",
+  partiesInvolved: "Parties Involved",
+  desiredCompletionDate: "Desired Completion Timeline",
+  propertyType: "Property Type",
+  projectType: "Project Nature / Scope",
+  approximateArea: "Approximate Built-up / Plot Area",
+  projectLocation: "Project Site Location",
+  stateJurisdiction: "State / Territory Jurisdiction",
+  authority: "Regulatory Body / Authority",
+  licenceType: "Licence / Registration Type",
 };
 
 /**
@@ -89,12 +89,13 @@ export async function sendEnquiryNotification(enquiry) {
   if (!env.isSmtpConfigured()) {
     console.warn(
       `[EmailService] SMTP credentials not configured. Skipping email dispatch for Ticket ${enquiry.ticketId}. ` +
-      `Enquiry remains safely stored in MongoDB.`
+        `Enquiry remains safely stored in MongoDB.`,
     );
     return {
       success: false,
-      status: 'FAILED',
-      error: 'SMTP credentials (SMTP_HOST, SMTP_USER, SMTP_PASS) are not configured in environment variables.',
+      status: "FAILED",
+      error:
+        "SMTP credentials (SMTP_HOST, SMTP_USER, SMTP_PASS) are not configured in environment variables.",
     };
   }
 
@@ -102,32 +103,40 @@ export async function sendEnquiryNotification(enquiry) {
   if (!mailTransporter) {
     return {
       success: false,
-      status: 'FAILED',
-      error: 'Unable to initialize SMTP transport.',
+      status: "FAILED",
+      error: "Unable to initialize SMTP transport.",
     };
   }
 
-  const formattedDate = new Date(enquiry.createdAt || Date.now()).toLocaleString('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    dateStyle: 'medium',
-    timeStyle: 'short',
+  const formattedDate = new Date(
+    enquiry.createdAt || Date.now(),
+  ).toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    timeStyle: "short",
   });
 
   const subject = `New Enquiry — ${enquiry.ticketId} — ${enquiry.serviceName}`;
 
   // Extract service-specific fields for clean display
   const specificFields = enquiry.serviceSpecificFields
-    ? Object.fromEntries(enquiry.serviceSpecificFields instanceof Map ? enquiry.serviceSpecificFields : Object.entries(enquiry.serviceSpecificFields))
+    ? Object.fromEntries(
+        enquiry.serviceSpecificFields instanceof Map
+          ? enquiry.serviceSpecificFields
+          : Object.entries(enquiry.serviceSpecificFields),
+      )
     : {};
 
-  let specificDetailsHtml = '';
-  let specificDetailsText = '';
+  let specificDetailsHtml = "";
+  let specificDetailsText = "";
 
   for (const [key, rawVal] of Object.entries(specificFields)) {
-    if (rawVal !== undefined && rawVal !== null && rawVal !== '') {
-      const label = FIELD_LABEL_MAP[key] || key
-        .replace(/([A-Z])/g, ' $1')
-        .replace(/^./, (str) => str.toUpperCase());
+    if (rawVal !== undefined && rawVal !== null && rawVal !== "") {
+      const label =
+        FIELD_LABEL_MAP[key] ||
+        key
+          .replace(/([A-Z])/g, " $1")
+          .replace(/^./, (str) => str.toUpperCase());
       const valStr = String(rawVal);
       specificDetailsHtml += `<tr><td style="padding:6px 12px; font-weight:600; color:#0c2340; width:35%;">${escapeHtml(label)}:</td><td style="padding:6px 12px; color:#334155;">${escapeHtml(valStr)}</td></tr>`;
       specificDetailsText += `  * ${label}: ${valStr}\n`;
@@ -147,15 +156,15 @@ CUSTOMER DETAILS:
 Name:            ${enquiry.fullName}
 Phone:           ${enquiry.phone}
 Email:           ${enquiry.email}
-Company/Entity:  ${enquiry.companyName || 'N/A'}
-City / State:    ${enquiry.city || 'Delhi'}, ${enquiry.state || 'Delhi'}
-Location:        ${enquiry.locationDetails || 'N/A'}
+Company/Entity:  ${enquiry.companyName || "N/A"}
+City / State:    ${enquiry.city || "Delhi"}, ${enquiry.state || "Delhi"}
+Location:        ${enquiry.locationDetails || "N/A"}
 
 SERVICE DETAILS:
 ----------------
 Category:        ${enquiry.serviceCategory}
 Service:         ${enquiry.serviceName} (${enquiry.serviceId})
-${specificDetailsText ? '\nADDITIONAL SPECIFICATIONS:\n' + specificDetailsText : ''}
+${specificDetailsText ? "\nADDITIONAL SPECIFICATIONS:\n" + specificDetailsText : ""}
 CUSTOMER REQUIREMENT:
 ---------------------
 ${enquiry.requirementDescription}
@@ -203,7 +212,7 @@ Office Address: 37 South Ganesh Nagar, Delhi
         <tr>
           <td style="padding:8px 12px; font-weight:600; color:#0c2340;">Phone Number:</td>
           <td style="padding:8px 12px; color:#1e293b;">
-            <a href="tel:${escapeHtml(enquiry.phone.replace(/[^0-9+]/g, ''))}" style="color:#0c2340; font-weight:600; text-decoration:underline;">${escapeHtml(enquiry.phone)}</a>
+            <a href="tel:${escapeHtml(enquiry.phone.replace(/[^0-9+]/g, ""))}" style="color:#0c2340; font-weight:600; text-decoration:underline;">${escapeHtml(enquiry.phone)}</a>
           </td>
         </tr>
         <tr style="background-color:#f8fafc;">
@@ -212,14 +221,18 @@ Office Address: 37 South Ganesh Nagar, Delhi
             <a href="mailto:${escapeHtml(enquiry.email)}" style="color:#0c2340; text-decoration:underline;">${escapeHtml(enquiry.email)}</a>
           </td>
         </tr>
-        ${enquiry.companyName ? `
+        ${
+          enquiry.companyName
+            ? `
         <tr>
           <td style="padding:8px 12px; font-weight:600; color:#0c2340;">Company / Entity:</td>
           <td style="padding:8px 12px; color:#1e293b;">${escapeHtml(enquiry.companyName)}</td>
-        </tr>` : ''}
+        </tr>`
+            : ""
+        }
         <tr style="background-color:#f8fafc;">
           <td style="padding:8px 12px; font-weight:600; color:#0c2340;">Location:</td>
-          <td style="padding:8px 12px; color:#1e293b;">${enquiry.locationDetails ? `${escapeHtml(enquiry.locationDetails)}, ` : ''}${escapeHtml(enquiry.city || 'Delhi')}, ${escapeHtml(enquiry.state || 'Delhi')}</td>
+          <td style="padding:8px 12px; color:#1e293b;">${enquiry.locationDetails ? `${escapeHtml(enquiry.locationDetails)}, ` : ""}${escapeHtml(enquiry.city || "Delhi")}, ${escapeHtml(enquiry.state || "Delhi")}</td>
         </tr>
       </table>
 
@@ -250,7 +263,7 @@ ${escapeHtml(enquiry.requirementDescription)}
       <!-- Footer Info -->
       <div style="border-top:1px solid #e2e8f0; padding-top:16px; font-size:12px; color:#64748b; line-height:1.5;">
         <p style="margin:0;">Received on: <strong>${escapeHtml(formattedDate)}</strong> &bull; Initial Status: <strong>${escapeHtml(enquiry.status)}</strong></p>
-        <p style="margin:4px 0 0;">Office Address: 37 South Ganesh Nagar, Delhi &bull; Phone: +91 9354870783</p>
+        <p style="margin:4px 0 0;">Office Address: 37 South Ganesh Nagar, Delhi &bull; Phone: +91 9716143484</p>
       </div>
 
     </div>
@@ -261,8 +274,8 @@ ${escapeHtml(enquiry.requirementDescription)}
 
   try {
     const recipients = [env.BUSINESS_EMAIL];
-    if (env.BUSINESS_EMAIL !== 'studyshivam01@gmail.com') {
-      recipients.push('studyshivam01@gmail.com');
+    if (env.BUSINESS_EMAIL !== "vnbusinessservices@gmail.com") {
+      recipients.push("vnbusinessservices@gmail.com");
     }
 
     const info = await mailTransporter.sendMail({
@@ -274,17 +287,22 @@ ${escapeHtml(enquiry.requirementDescription)}
       html: htmlBody,
     });
 
-    console.log(`[EmailService] Notification sent for Ticket ${enquiry.ticketId}. MessageId: ${info.messageId}`);
+    console.log(
+      `[EmailService] Notification sent for Ticket ${enquiry.ticketId}. MessageId: ${info.messageId}`,
+    );
     return {
       success: true,
-      status: 'SENT',
+      status: "SENT",
       messageId: info.messageId,
     };
   } catch (err) {
-    console.error(`[EmailService] Failed to send email for Ticket ${enquiry.ticketId}:`, err.message);
+    console.error(
+      `[EmailService] Failed to send email for Ticket ${enquiry.ticketId}:`,
+      err.message,
+    );
     return {
       success: false,
-      status: 'FAILED',
+      status: "FAILED",
       error: err.message,
     };
   }
@@ -297,7 +315,11 @@ ${escapeHtml(enquiry.requirementDescription)}
 export async function verifyTransport() {
   const mailTransporter = getTransporter();
   if (!mailTransporter) {
-    return { configured: false, verified: false, error: 'SMTP credentials not configured.' };
+    return {
+      configured: false,
+      verified: false,
+      error: "SMTP credentials not configured.",
+    };
   }
   try {
     const verified = await mailTransporter.verify();
@@ -318,22 +340,24 @@ export async function verifyTransport() {
  */
 export async function sendPoshNotification(poshRequest) {
   // 1. Dedicated recipient verification
-  const rawRecipient = env.POSH_NOTIFICATION_EMAIL ? env.POSH_NOTIFICATION_EMAIL.trim() : '';
+  const rawRecipient = env.POSH_NOTIFICATION_EMAIL
+    ? env.POSH_NOTIFICATION_EMAIL.trim()
+    : "";
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const isRecipientValid = rawRecipient && emailRegex.test(rawRecipient);
 
   if (!isRecipientValid) {
-    const reason = !rawRecipient ? 'unconfigured' : 'invalid format';
+    const reason = !rawRecipient ? "unconfigured" : "invalid format";
     console.warn(
       `[PoshNotification] POSH_NOTIFICATION_EMAIL is ${reason}. ` +
-      `Request Reference: ${poshRequest.referenceId}. Contact details withheld from general inbox.`
+        `Request Reference: ${poshRequest.referenceId}. Contact details withheld from general inbox.`,
     );
     return {
       success: false,
-      status: 'UNCONFIGURED',
+      status: "UNCONFIGURED",
       error: !rawRecipient
-        ? 'Dedicated POSH notification mailbox is unconfigured.'
-        : 'Dedicated POSH notification mailbox format is invalid.',
+        ? "Dedicated POSH notification mailbox is unconfigured."
+        : "Dedicated POSH notification mailbox format is invalid.",
     };
   }
 
@@ -342,12 +366,13 @@ export async function sendPoshNotification(poshRequest) {
   // 2. SMTP transport verification
   if (!env.isSmtpConfigured()) {
     console.warn(
-      `[PoshNotification] SMTP credentials unconfigured. Skipping email dispatch for Reference ${poshRequest.referenceId}.`
+      `[PoshNotification] SMTP credentials unconfigured. Skipping email dispatch for Reference ${poshRequest.referenceId}.`,
     );
     return {
       success: false,
-      status: 'FAILED',
-      error: 'SMTP transport credentials are not configured in environment variables.',
+      status: "FAILED",
+      error:
+        "SMTP transport credentials are not configured in environment variables.",
     };
   }
 
@@ -355,22 +380,24 @@ export async function sendPoshNotification(poshRequest) {
   if (!mailTransporter) {
     return {
       success: false,
-      status: 'FAILED',
-      error: 'Unable to initialize SMTP transport.',
+      status: "FAILED",
+      error: "Unable to initialize SMTP transport.",
     };
   }
 
-  const formattedDate = new Date(poshRequest.createdAt || Date.now()).toLocaleString('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    dateStyle: 'medium',
-    timeStyle: 'short',
+  const formattedDate = new Date(
+    poshRequest.createdAt || Date.now(),
+  ).toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    timeStyle: "short",
   });
 
   const subject = `New POSH Follow-up Request — ${poshRequest.referenceId}`;
 
   const safeMsgDesc = poshRequest.safeToLeaveMessage
-    ? 'Yes — safe to leave voicemail or text message'
-    : 'NO — discreet live callback only (do not leave voicemail/message)';
+    ? "Yes — safe to leave voicemail or text message"
+    : "NO — discreet live callback only (do not leave voicemail/message)";
 
   // Plain-text Fallback
   const textBody = `
@@ -385,11 +412,11 @@ REQUEST PARAMETERS:
 Assistance Type:          ${poshRequest.assistanceType}
 Contact Name:             ${poshRequest.contactName}
 Preferred Contact Method: ${poshRequest.preferredContactMethod}
-Contact Phone:            ${poshRequest.phone || 'Not provided'}
-Contact Email:            ${poshRequest.email || 'Not provided'}
+Contact Phone:            ${poshRequest.phone || "Not provided"}
+Contact Email:            ${poshRequest.email || "Not provided"}
 Safe to Leave Message:    ${safeMsgDesc}
 Preferred Contact Time:   ${poshRequest.preferredContactTime}
-Organisation Name:        ${poshRequest.organisationName || 'N/A (Individual request)'}
+Organisation Name:        ${poshRequest.organisationName || "N/A (Individual request)"}
 
 DISCRETION NOTICE:
 ------------------
@@ -438,16 +465,24 @@ their specified safe channel and time window.
             <td style="padding:6px 12px; font-weight:600; color:#0f172a;">Preferred Contact Method:</td>
             <td style="padding:6px 12px; color:#334155;"><strong>${escapeHtml(poshRequest.preferredContactMethod)}</strong></td>
           </tr>
-          ${poshRequest.phone ? `
+          ${
+            poshRequest.phone
+              ? `
           <tr style="background-color:#f8fafc;">
             <td style="padding:6px 12px; font-weight:600; color:#0f172a;">Telephone:</td>
             <td style="padding:6px 12px; color:#334155;"><a href="tel:${escapeHtml(poshRequest.phone)}" style="color:#0f172a; text-decoration:none; font-weight:600;">${escapeHtml(poshRequest.phone)}</a></td>
-          </tr>` : ''}
-          ${poshRequest.email ? `
+          </tr>`
+              : ""
+          }
+          ${
+            poshRequest.email
+              ? `
           <tr>
             <td style="padding:6px 12px; font-weight:600; color:#0f172a;">Email Address:</td>
             <td style="padding:6px 12px; color:#334155;"><a href="mailto:${escapeHtml(poshRequest.email)}" style="color:#0f172a; text-decoration:none; font-weight:600;">${escapeHtml(poshRequest.email)}</a></td>
-          </tr>` : ''}
+          </tr>`
+              : ""
+          }
           <tr style="background-color:#f8fafc;">
             <td style="padding:6px 12px; font-weight:600; color:#0f172a;">Safe to Leave Message:</td>
             <td style="padding:6px 12px; color:#334155;">${escapeHtml(safeMsgDesc)}</td>
@@ -458,7 +493,7 @@ their specified safe channel and time window.
           </tr>
           <tr style="background-color:#f8fafc;">
             <td style="padding:6px 12px; font-weight:600; color:#0f172a;">Organisation:</td>
-            <td style="padding:6px 12px; color:#334155;">${escapeHtml(poshRequest.organisationName || 'N/A (Individual request)')}</td>
+            <td style="padding:6px 12px; color:#334155;">${escapeHtml(poshRequest.organisationName || "N/A (Individual request)")}</td>
           </tr>
           <tr>
             <td style="padding:6px 12px; font-weight:600; color:#0f172a;">Submission Time:</td>
@@ -485,23 +520,31 @@ their specified safe channel and time window.
       html: htmlBody,
     });
 
-    console.log(`[PoshNotification] Notification sent for Reference ${poshRequest.referenceId}. MessageId: ${info.messageId}`);
+    console.log(
+      `[PoshNotification] Notification sent for Reference ${poshRequest.referenceId}. MessageId: ${info.messageId}`,
+    );
 
     return {
       success: true,
-      status: 'SENT',
+      status: "SENT",
       messageId: info.messageId,
       recipient: poshRecipient,
     };
   } catch (err) {
-    console.error(`[PoshNotification] SMTP dispatch error for ${poshRequest.referenceId}:`, err.message);
+    console.error(
+      `[PoshNotification] SMTP dispatch error for ${poshRequest.referenceId}:`,
+      err.message,
+    );
     return {
       success: false,
-      status: 'FAILED',
+      status: "FAILED",
       error: err.message,
     };
   }
 }
 
-export default { sendEnquiryNotification, sendPoshNotification, verifyTransport };
-
+export default {
+  sendEnquiryNotification,
+  sendPoshNotification,
+  verifyTransport,
+};

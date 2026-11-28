@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../../config/siteConfig';
 import { serviceCategories } from '../../config/servicesData';
+import logoImg from '../../assets/logo.jpeg';
 import './Footer.css';
 
 export function Footer() {
@@ -13,7 +14,10 @@ export function Footer() {
         <div className="footer-top-grid">
           {/* Brand & Address Column */}
           <div className="footer-brand-col">
-            <div className="footer-brand-title">{siteConfig.companyName}</div>
+            <div className="footer-brand-header">
+              <img src={logoImg} alt={siteConfig.companyName} className="footer-brand-logo" />
+              <div className="footer-brand-title">{siteConfig.companyName}</div>
+            </div>
             <p className="footer-brand-tagline">
               Providing professional construction and technical consultancy, municipal licensing, statutory compliance, and HR &amp; advisory services across Delhi &amp; NCR.
             </p>
