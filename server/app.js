@@ -65,31 +65,13 @@ app.use('/api', (req, res) => {
 
 // 6. Centralized Safe Error Handler
 app.use((err, req, res, next) => {
-  // Log full error details on the server for diagnostics
+  // Log error details on the server for diagnostics
   console.error('[Server Error]', {
     path: req.originalUrl,
     method: req.method,
     message: err.message,
     stack: env.NODE_ENV === 'development' ? err.stack : undefined,
   });
-
-  // Mongoose Validation Error
-  if (err.name === 'ValidationError') {
-    const messages = Object.values(err.errors).map((e) => e.message);
-    return res.status(400).json({
-      success: false,
-      message: messages[0] || 'Validation error.',
-      errors: messages,
-    });
-  }
-
-  // Mongoose Duplicate Key Error
-  if (err.code === 11000) {
-    return res.status(409).json({
-      success: false,
-      message: 'A record with duplicate identifiers already exists.',
-    });
-  }
 
   // CORS Error
   if (err.message && err.message.includes('CORS')) {
@@ -99,7 +81,7 @@ app.use((err, req, res, next) => {
     });
   }
 
-  // Generic Safe Server Error (Never expose stack traces or DB credentials)
+  // Generic Safe Server Error (Never expose stack traces or internal secrets)
   const statusCode = err.statusCode || 500;
   res.status(statusCode).json({
     success: false,

@@ -1,10 +1,9 @@
 import express from 'express';
-import { PoshRequest } from '../models/PoshRequest.js';
 import { generatePoshReferenceId } from '../services/ticketService.js';
 import { sendPoshNotification } from '../services/emailService.js';
 import { validatePoshRequest } from '../middleware/validatePoshRequest.js';
 import { poshRateLimiter } from '../middleware/rateLimiter.js';
-import { getDBStatus } from '../config/db.js';
+import { env } from '../config/env.js';
 
 const router = express.Router();
 
@@ -16,118 +15,77 @@ const router = express.Router();
  * - Completely separate from generic enquiry system.
  * - Does not accept complaint narratives, allegations, or party names.
  * - Never logs request bodies or contact information in server console logs.
- * - Generates collision-resistant reference ID (VN-POSH-YYYYMMDD-XXXXXX).
- * - Saves to dedicated 'posh_requests' collection.
+ * - Generates unique reference ID (VN-POSH-YYYYMMDD-XXXXXX).
  * - Dispatches notifications strictly to dedicated POSH_NOTIFICATION_EMAIL (never generic inbox).
+ * - Never falls back to BUSINESS_EMAIL.
  */
 router.post('/posh-enquiries', poshRateLimiter, validatePoshRequest, async (req, res, next) => {
-  const dbStatus = getDBStatus();
+  const data = req.sanitizedPoshRequest;
+
   console.log('[POSH Stage]', {
     stage: 'REQUEST_RECEIVED',
     method: 'POST',
     path: '/api/posh-enquiries',
-    assistanceType: req.body?.assistanceType || 'unspecified',
-    databaseState: dbStatus.state,
-    isDatabaseConnected: dbStatus.isConnected,
+    assistanceType: data.assistanceType,
   });
 
   try {
-    const data = req.sanitizedPoshRequest;
+    // 1. Generate unique POSH tracking reference ID
+    const referenceId = generatePoshReferenceId();
+
+    const poshRecord = {
+      ...data,
+      referenceId,
+      status: 'NEW',
+      createdAt: new Date().toISOString(),
+    };
 
     console.log('[POSH Stage]', {
-      stage: 'SERVICE_VALIDATED',
-      assistanceType: data.assistanceType,
-      preferredContactMethod: data.preferredContactMethod,
+      stage: 'REFERENCE_GENERATED',
+      referenceId,
+      assistanceType: poshRecord.assistanceType,
     });
 
-    // Retry loop for collision-resistant unique reference ID
-    let savedRequest = null;
-    let attempts = 0;
-    const maxAttempts = 3;
+    // 2. Dispatch notification strictly via dedicated POSH channel
+    console.log('[POSH Stage]', {
+      stage: 'DISPATCHING_EMAIL',
+      referenceId,
+    });
 
-    while (!savedRequest && attempts < maxAttempts) {
-      attempts++;
-      const referenceId = generatePoshReferenceId();
+    const notificationResult = await sendPoshNotification(poshRecord);
 
-      console.log('[POSH Stage]', {
-        stage: 'MODEL_INITIALIZED',
-        attempt: attempts,
+    if (!notificationResult.success) {
+      console.error('[POSH Stage]', {
+        stage: 'EMAIL_DISPATCH_FAILED',
         referenceId,
+        status: notificationResult.status,
       });
 
-      try {
-        const requestDoc = new PoshRequest({
-          ...data,
-          referenceId,
-          status: 'NEW',
-          notificationStatus: 'PENDING',
-        });
-
-        console.log('[POSH Stage]', {
-          stage: 'SAVE_STARTED',
-          referenceId,
-          attempt: attempts,
-        });
-
-        savedRequest = await requestDoc.save();
-
-        console.log('[POSH Stage]', {
-          stage: 'SAVE_SUCCEEDED',
-          referenceId: savedRequest.referenceId,
-        });
-      } catch (err) {
-        if (err.code === 11000 && err.keyPattern?.referenceId && attempts < maxAttempts) {
-          console.warn(`[POSH] Collision detected for Reference ID ${referenceId}. Retrying attempt ${attempts + 1}...`);
-          continue;
-        }
-
-        console.error('[POSH Stage]', {
-          stage: 'SAVE_FAILED',
-          attempt: attempts,
-          errorName: err.name,
-          errorMessage: err.message,
-          errorCode: err.code,
-        });
-        throw err;
-      }
+      // Clear customer-friendly messaging without leaking internal configuration
+      const isUnconfigured = notificationResult.status === 'UNCONFIGURED';
+      return res.status(503).json({
+        success: false,
+        message: isUnconfigured
+          ? 'The confidential advisory channel is currently undergoing scheduled maintenance. Please reach out to our office telephone line directly.'
+          : 'Unable to deliver your confidential request at this moment. Please try again shortly or contact our desk directly.',
+      });
     }
 
-    if (!savedRequest) {
-      throw new Error('Failed to generate a unique POSH reference identifier. Please try submitting again.');
-    }
+    console.log('[POSH Stage]', {
+      stage: 'EMAIL_DISPATCH_SUCCEEDED',
+      referenceId,
+      messageId: notificationResult.messageId,
+    });
 
-    // Log ONLY safe diagnostic data (NO names, phones, emails, or personal parameters)
-    console.log(`[POSH] Registered follow-up request securely. Reference: ${savedRequest.referenceId} (${savedRequest.assistanceType})`);
-
-    // Dispatch notification via dedicated POSH channel
-    let notificationResult = { status: 'PENDING' };
-    try {
-      notificationResult = await sendPoshNotification(savedRequest);
-
-      savedRequest.notificationStatus = notificationResult.status;
-      if (notificationResult.recipient) {
-        savedRequest.notificationRecipient = notificationResult.recipient;
-      }
-      if (notificationResult.error) {
-        savedRequest.notificationError = notificationResult.error;
-      }
-      await savedRequest.save();
-    } catch (notifErr) {
-      console.error(`[POSH] Unexpected notification dispatch error for Reference ${savedRequest.referenceId}:`, notifErr.message);
-      savedRequest.notificationStatus = 'FAILED';
-      savedRequest.notificationError = notifErr.message;
-      await savedRequest.save().catch(() => {});
-    }
-
-    // Return discreet success confirmation
+    // 3. Return discreet success confirmation
     return res.status(201).json({
       success: true,
       message: 'Your discreet follow-up request has been securely recorded.',
-      referenceId: savedRequest.referenceId,
-      assistanceType: savedRequest.assistanceType,
-      preferredContactMethod: savedRequest.preferredContactMethod,
-      notificationStatus: savedRequest.notificationStatus,
-      createdAt: savedRequest.createdAt,
+      referenceId,
+      assistanceType: poshRecord.assistanceType,
+      preferredContactMethod: poshRecord.preferredContactMethod,
+      notificationStatus: 'SENT',
+      createdAt: poshRecord.createdAt,
     });
   } catch (error) {
     next(error);

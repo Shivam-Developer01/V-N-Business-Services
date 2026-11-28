@@ -4,12 +4,11 @@ dotenv.config();
 export const env = {
   PORT: process.env.PORT || 8080,
   NODE_ENV: process.env.NODE_ENV || 'development',
-  MONGODB_URI: process.env.MONGODB_URI || '',
   CLIENT_ORIGIN: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   BUSINESS_EMAIL: process.env.BUSINESS_EMAIL || 'studyshivam01@gmail.com',
   EMAIL_FROM: process.env.EMAIL_FROM || '"V & N Business Services" <studyshivam01@gmail.com>',
   
-  // SMTP credentials (optional until configured for production mail dispatch)
+  // SMTP credentials for email dispatch (Nodemailer)
   SMTP_HOST: process.env.SMTP_HOST || '',
   SMTP_PORT: parseInt(process.env.SMTP_PORT || '587', 10),
   SMTP_SECURE: process.env.SMTP_SECURE === 'true',
@@ -28,4 +27,3 @@ export const env = {
     return Boolean(this.POSH_NOTIFICATION_EMAIL && emailRegex.test(this.POSH_NOTIFICATION_EMAIL.trim()) && this.isSmtpConfigured());
   }
 };
-

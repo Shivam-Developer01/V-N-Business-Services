@@ -326,14 +326,14 @@ export async function sendPoshNotification(poshRequest) {
     const reason = !rawRecipient ? 'unconfigured' : 'invalid format';
     console.warn(
       `[PoshNotification] POSH_NOTIFICATION_EMAIL is ${reason}. ` +
-      `Request preserved securely under Reference ${poshRequest.referenceId}. Contact details withheld from general inbox.`
+      `Request Reference: ${poshRequest.referenceId}. Contact details withheld from general inbox.`
     );
     return {
       success: false,
       status: 'UNCONFIGURED',
       error: !rawRecipient
-        ? 'Dedicated POSH notification mailbox is unconfigured. Request saved securely in database.'
-        : 'Dedicated POSH notification mailbox format is invalid. Request saved securely in database.',
+        ? 'Dedicated POSH notification mailbox is unconfigured.'
+        : 'Dedicated POSH notification mailbox format is invalid.',
     };
   }
 
