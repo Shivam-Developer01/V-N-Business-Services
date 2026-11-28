@@ -263,7 +263,7 @@ ${escapeHtml(enquiry.requirementDescription)}
       <!-- Footer Info -->
       <div style="border-top:1px solid #e2e8f0; padding-top:16px; font-size:12px; color:#64748b; line-height:1.5;">
         <p style="margin:0;">Received on: <strong>${escapeHtml(formattedDate)}</strong> &bull; Initial Status: <strong>${escapeHtml(enquiry.status)}</strong></p>
-        <p style="margin:4px 0 0;">Office Address: 37 South Ganesh Nagar, Delhi &bull; Phone: +91 9716143484</p>
+        <p style="margin:4px 0 0;">Office Address: 37 South Ganesh Nagar, Delhi &bull; Phone: +91 9716132723</p>
       </div>
 
     </div>

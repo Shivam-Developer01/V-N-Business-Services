@@ -89,7 +89,7 @@ async function runVisualAndFunctionalQA() {
     );
     console.log(`[QA] Header WhatsApp href: ${headerWhatsAppHref}`);
     console.assert(
-      headerWhatsAppHref === "https://wa.me/919716143484?text=Hi",
+      headerWhatsAppHref === "https://wa.me/919716132723?text=Hi",
       "Header WhatsApp href must match exact prefilled URL",
     );
 
@@ -107,11 +107,11 @@ async function runVisualAndFunctionalQA() {
       `[QA] Header Phone href: ${headerPhoneHref}, Text: ${headerPhoneText}`,
     );
     console.assert(
-      headerPhoneHref === "tel:+919716143484",
-      "Header phone href must be tel:+919716143484",
+      headerPhoneHref === "tel:+919716132723",
+      "Header phone href must be tel:+919716132723",
     );
     console.assert(
-      headerPhoneText.includes("+91 9716143484"),
+      headerPhoneText.includes("+91 9716132723"),
       "Header phone text must display formatted number",
     );
     console.log("✅ Header contact links verified");
@@ -149,15 +149,15 @@ async function runVisualAndFunctionalQA() {
       "Footer address must contain 37 South Ganesh Nagar, Delhi",
     );
     console.assert(
-      footerPhoneHref === "tel:+919716143484",
-      "Footer phone href must match tel:+919716143484",
+      footerPhoneHref === "tel:+919716132723",
+      "Footer phone href must match tel:+919716132723",
     );
     console.assert(
       footerEmailHref === "mailto:vnbusinessservices@gmail.com",
       "Footer email href must match mailto:vnbusinessservices@gmail.com",
     );
     console.assert(
-      footerWhatsAppHref === "https://wa.me/919716143484?text=Hi",
+      footerWhatsAppHref === "https://wa.me/919716132723?text=Hi",
       "Footer WhatsApp href must match prefilled URL",
     );
     console.log("✅ Footer contact details verified");
@@ -501,15 +501,15 @@ async function runVisualAndFunctionalQA() {
       "Address must contain 37 South Ganesh Nagar, Delhi",
     );
     console.assert(
-      contactPhoneHref === "tel:+919716143484",
-      "Contact phone link must be tel:+919716143484",
+      contactPhoneHref === "tel:+919716132723",
+      "Contact phone link must be tel:+919716132723",
     );
     console.assert(
       contactEmailHref === "mailto:vnbusinessservices@gmail.com",
       "Contact email link must be mailto:vnbusinessservices@gmail.com",
     );
     console.assert(
-      contactWhatsAppHref === "https://wa.me/919716143484?text=Hi",
+      contactWhatsAppHref === "https://wa.me/919716132723?text=Hi",
       "Contact WhatsApp link must match prefilled URL",
     );
     console.assert(
@@ -923,12 +923,12 @@ async function runVisualAndFunctionalQA() {
     console.log(`[QA] Mobile Drawer Address: "${mobileDrawerAddress}"`);
 
     console.assert(
-      mobileWhatsAppHref === "https://wa.me/919716143484?text=Hi",
+      mobileWhatsAppHref === "https://wa.me/919716132723?text=Hi",
       "Mobile drawer WhatsApp must have prefilled URL",
     );
     console.assert(
-      mobileDrawerPhoneHref === "tel:+919716143484",
-      "Mobile drawer phone must be tel:+919716143484",
+      mobileDrawerPhoneHref === "tel:+919716132723",
+      "Mobile drawer phone must be tel:+919716132723",
     );
     console.assert(
       mobileDrawerEmailHref === "mailto:vnbusinessservices@gmail.com",

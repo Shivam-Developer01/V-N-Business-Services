@@ -16,7 +16,7 @@ export const enquiryRateLimiter = rateLimit({
   message: {
     success: false,
     message:
-      "Too many enquiry submissions from this connection. Please try again after 15 minutes or contact our Delhi office directly at 9716143484.",
+      "Too many enquiry submissions from this connection. Please try again after 15 minutes or contact our Delhi office directly at 9716132723.",
   },
 });
 

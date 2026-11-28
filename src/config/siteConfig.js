@@ -20,21 +20,21 @@ export const siteConfig = {
   contact: {
     email: "vnbusinessservices@gmail.com",
     emailLink: "mailto:vnbusinessservices@gmail.com",
-    phone: "9716143484",
-    phoneDisplay: "+91 9716143484",
-    phoneLink: "tel:+919716143484",
+    phone: "9716132723",
+    phoneDisplay: "+91 9716132723",
+    phoneLink: "tel:+919716132723",
   },
 
   // WhatsApp configuration:
-  // Using Indian country code +91 with phone 9716143484
+  // Using Indian country code +91 with phone 9716132723
   // Environment variable VITE_WHATSAPP_NUMBER can override if set
   whatsapp: {
     number:
       (typeof import.meta !== "undefined" &&
         import.meta.env &&
         import.meta.env.VITE_WHATSAPP_NUMBER) ||
-      "919716143484",
-    displayNumber: "+91 9716143484",
+      "919716132723",
+    displayNumber: "+91 9716132723",
     defaultMessage: "Hi",
 
     // Returns wa.me URL with prefilled message

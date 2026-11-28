@@ -88,7 +88,7 @@ app.use((err, req, res, next) => {
     success: false,
     message:
       statusCode === 500
-        ? "A server error occurred while processing your enquiry. Please try again or call our office at 9716143484."
+        ? "A server error occurred while processing your enquiry. Please try again or call our office at 9716132723."
         : err.message,
   });
 });
