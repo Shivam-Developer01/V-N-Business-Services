@@ -9,6 +9,7 @@ const ServicesOverview = lazy(() => import('./pages/Services/ServicesOverview'))
 const ServiceDetail = lazy(() => import('./pages/Services/ServiceDetail'));
 const Contact = lazy(() => import('./pages/Contact/Contact'));
 const PoshCompliancePage = lazy(() => import('./pages/Posh/PoshCompliancePage'));
+const PoshComplianceEnquiryPage = lazy(() => import('./pages/Posh/PoshComplianceEnquiryPage'));
 const PoshEnquiryPage = lazy(() => import('./pages/Posh/PoshEnquiryPage'));
 const NotFound = lazy(() => import('./pages/NotFound/NotFound'));
 
@@ -30,6 +31,8 @@ export function App() {
           <Route path="about" element={<Suspense fallback={<PageFallback />}><About /></Suspense>} />
           <Route path="services" element={<Suspense fallback={<PageFallback />}><ServicesOverview /></Suspense>} />
           <Route path="services/posh-compliance" element={<Suspense fallback={<PageFallback />}><PoshCompliancePage /></Suspense>} />
+          <Route path="services/posh-compliance/enquiry" element={<Suspense fallback={<PageFallback />}><PoshComplianceEnquiryPage /></Suspense>} />
+          <Route path="posh-compliance/enquiry" element={<Suspense fallback={<PageFallback />}><PoshComplianceEnquiryPage /></Suspense>} />
           <Route path="services/posh-compliance/:subId" element={<Suspense fallback={<PageFallback />}><ServiceDetail /></Suspense>} />
           <Route path="services/:serviceId" element={<Suspense fallback={<PageFallback />}><ServiceDetail /></Suspense>} />
           <Route path="services/municipal-licences/:subId" element={<Suspense fallback={<PageFallback />}><ServiceDetail /></Suspense>} />

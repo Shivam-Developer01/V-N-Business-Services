@@ -112,7 +112,7 @@ export function ServicesOverview() {
                                 </Link>
                               ) : (
                                 <Link
-                                  to={`/contact?service=${item.id}`}
+                                  to={item.enquiryPath || `/contact?service=${item.id}`}
                                   className="btn btn-primary btn-xs"
                                 >
                                   Make an Enquiry

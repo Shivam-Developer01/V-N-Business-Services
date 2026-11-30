@@ -543,8 +543,254 @@ their specified safe channel and time window.
   }
 }
 
+/**
+ * Sends a POSH Compliance business enquiry notification to the business advisory inbox.
+ * Also dispatches customer acknowledgement email if SMTP is configured.
+ *
+ * @param {Object} enquiry - The POSH compliance enquiry record
+ * @returns {Promise<{ success: boolean, status: string, error?: string, messageId?: string }>}
+ */
+export async function sendPoshComplianceNotification(enquiry) {
+  if (!env.isSmtpConfigured()) {
+    console.warn(
+      `[EmailService] SMTP credentials not configured. Skipping email dispatch for POSH Compliance Ticket ${enquiry.ticketId}.`,
+    );
+    return {
+      success: false,
+      status: "FAILED",
+      error: "SMTP credentials are not configured in environment variables.",
+    };
+  }
+
+  const mailTransporter = getTransporter();
+  if (!mailTransporter) {
+    return {
+      success: false,
+      status: "FAILED",
+      error: "Unable to initialize SMTP transport.",
+    };
+  }
+
+  const formattedDate = new Date(enquiry.createdAt || Date.now()).toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+
+  const subject = `New POSH Compliance Enquiry — ${enquiry.ticketId} — ${enquiry.organisationName}`;
+
+  const servicesListText = Array.isArray(enquiry.services)
+    ? enquiry.services.map((s) => `  • ${s}`).join("\n")
+    : enquiry.services;
+
+  const servicesListHtml = Array.isArray(enquiry.services)
+    ? enquiry.services
+        .map(
+          (s) =>
+            `<li style="padding:4px 0; color:#0c2340; font-weight:600;"><span style="color:#047857; margin-right:6px;">✔</span>${escapeHtml(s)}</li>`,
+        )
+        .join("")
+    : `<li>${escapeHtml(enquiry.services)}</li>`;
+
+  // Plain-text Fallback
+  const textBody = `
+V & N BUSINESS SERVICES — SERVICE D (POSH COMPLIANCE) ENQUIRY
+=============================================================
+Ticket Reference ID:      ${enquiry.ticketId}
+Date & Time:              ${formattedDate} (IST)
+Status:                   ${enquiry.status}
+
+ORGANISATION DETAILS:
+---------------------
+Organisation Name:        ${enquiry.organisationName}
+Contact Person:           ${enquiry.contactPerson}
+Designation:              ${enquiry.designation || "Not specified"}
+Official Email:           ${enquiry.email}
+Contact Number:           ${enquiry.phone}
+City / Location:          ${enquiry.city}
+
+SELECTED SERVICES REQUIRED:
+---------------------------
+${servicesListText}
+
+ADDITIONAL INFORMATION / MESSAGE:
+---------------------------------
+${enquiry.message || "None provided"}
+
+=============================================================
+Office Address: 37 South Ganesh Nagar, Delhi • Phone: +91 9716132723
+`.trim();
+
+  // HTML Email Body
+  const htmlBody = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>${escapeHtml(subject)}</title>
+</head>
+<body style="margin:0; padding:20px; background-color:#f1f5f9; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color:#1e293b;">
+  <div style="max-width:640px; margin:0 auto; background-color:#ffffff; border-radius:8px; border:1px solid #cbd5e1; overflow:hidden;">
+    
+    <!-- Header -->
+    <div style="background-color:#0c2340; padding:24px 28px; border-bottom:3px solid #c59b27;">
+      <span style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:#fde68a; font-weight:700;">Division D &bull; POSH Compliance Enquiry</span>
+      <h1 style="color:#ffffff; font-size:20px; margin:6px 0 0 0; font-weight:600;">Workplace POSH Compliance Request</h1>
+    </div>
+
+    <div style="padding:24px;">
+      <!-- Ticket Box -->
+      <div style="background-color:#eff6ff; border-left:4px solid #1d4ed8; padding:12px 16px; border-radius:4px; margin-bottom:20px;">
+        <span style="font-size:12px; color:#1e40af; font-weight:600;">Enquiry Reference Ticket</span>
+        <div style="font-size:18px; font-weight:700; color:#0c2340; margin-top:2px;">${escapeHtml(enquiry.ticketId)}</div>
+      </div>
+
+      <!-- Organisation & Contact Information -->
+      <h2 style="font-size:14px; text-transform:uppercase; letter-spacing:0.06em; color:#c59b27; margin:0 0 12px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
+        1. Organisation &amp; Contact Details
+      </h2>
+      <table style="width:100%; border-collapse:collapse; margin-bottom:20px; font-size:14px;">
+        <tr style="background-color:#f8fafc;">
+          <td style="padding:8px 12px; font-weight:600; color:#0c2340; width:38%;">Organisation / Company:</td>
+          <td style="padding:8px 12px; color:#1e293b; font-weight:700;">${escapeHtml(enquiry.organisationName)}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 12px; font-weight:600; color:#0c2340;">Contact Person:</td>
+          <td style="padding:8px 12px; color:#1e293b;">${escapeHtml(enquiry.contactPerson)}</td>
+        </tr>
+        ${
+          enquiry.designation
+            ? `
+        <tr style="background-color:#f8fafc;">
+          <td style="padding:8px 12px; font-weight:600; color:#0c2340;">Designation:</td>
+          <td style="padding:8px 12px; color:#1e293b;">${escapeHtml(enquiry.designation)}</td>
+        </tr>`
+            : ""
+        }
+        <tr>
+          <td style="padding:8px 12px; font-weight:600; color:#0c2340;">Official Email:</td>
+          <td style="padding:8px 12px; color:#1e293b;">
+            <a href="mailto:${escapeHtml(enquiry.email)}" style="color:#0c2340; text-decoration:underline;">${escapeHtml(enquiry.email)}</a>
+          </td>
+        </tr>
+        <tr style="background-color:#f8fafc;">
+          <td style="padding:8px 12px; font-weight:600; color:#0c2340;">Contact Number:</td>
+          <td style="padding:8px 12px; color:#1e293b;">
+            <a href="tel:${escapeHtml(enquiry.phone.replace(/[^0-9+]/g, ""))}" style="color:#0c2340; font-weight:600; text-decoration:underline;">${escapeHtml(enquiry.phone)}</a>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:8px 12px; font-weight:600; color:#0c2340;">City / Location:</td>
+          <td style="padding:8px 12px; color:#1e293b;">${escapeHtml(enquiry.city)}</td>
+        </tr>
+      </table>
+
+      <!-- Services Required -->
+      <h2 style="font-size:14px; text-transform:uppercase; letter-spacing:0.06em; color:#c59b27; margin:0 0 12px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
+        2. Selected Services Required
+      </h2>
+      <div style="background-color:#f8fafc; border:1px solid #e2e8f0; border-radius:4px; padding:12px 18px; margin-bottom:20px;">
+        <ul style="margin:0; padding-left:16px; list-style:none;">
+          ${servicesListHtml}
+        </ul>
+      </div>
+
+      <!-- Additional Information -->
+      <h2 style="font-size:14px; text-transform:uppercase; letter-spacing:0.06em; color:#c59b27; margin:0 0 12px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
+        3. Additional Requirements / Notes
+      </h2>
+      <div style="background-color:#f8fafc; border:1px solid #e2e8f0; border-left:3px solid #c59b27; padding:14px; border-radius:4px; font-size:14px; color:#334155; white-space:pre-wrap; margin-bottom:20px;">
+${escapeHtml(enquiry.message || "No additional notes provided.")}
+      </div>
+
+      <!-- Footer Info -->
+      <div style="border-top:1px solid #e2e8f0; padding-top:16px; font-size:12px; color:#64748b; line-height:1.5;">
+        <p style="margin:0;">Received on: <strong>${escapeHtml(formattedDate)}</strong> &bull; Initial Status: <strong>${escapeHtml(enquiry.status)}</strong></p>
+        <p style="margin:4px 0 0;">V &amp; N Business Services &bull; 37 South Ganesh Nagar, Delhi &bull; Phone: +91 9716132723</p>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
+`.trim();
+
+  try {
+    const recipients = [env.BUSINESS_EMAIL];
+    if (env.BUSINESS_EMAIL !== "vnbusinessservices@gmail.com") {
+      recipients.push("vnbusinessservices@gmail.com");
+    }
+
+    const info = await mailTransporter.sendMail({
+      from: env.EMAIL_FROM || `"V & N Business Services" <${env.SMTP_USER}>`,
+      to: recipients,
+      replyTo: enquiry.email,
+      subject,
+      text: textBody,
+      html: htmlBody,
+    });
+
+    console.log(
+      `[EmailService] POSH Compliance notification sent for Ticket ${enquiry.ticketId}. MessageId: ${info.messageId}`,
+    );
+
+    // Optional customer acknowledgement (best effort)
+    if (enquiry.email) {
+      mailTransporter
+        .sendMail({
+          from: env.EMAIL_FROM || `"V & N Business Services" <${env.SMTP_USER}>`,
+          to: enquiry.email,
+          subject: `Enquiry Received: ${enquiry.ticketId} — POSH Compliance Services`,
+          text: `Dear ${enquiry.contactPerson},\n\nThank you for reaching out to V & N Business Services regarding POSH Compliance support for ${enquiry.organisationName}.\n\nYour enquiry has been assigned reference ticket: ${enquiry.ticketId}.\nOur senior compliance team will review your selected service requirements and contact you shortly.\n\nWarm regards,\nV & N Business Services\nOffice: 37 South Ganesh Nagar, Delhi\nPhone: +91 9716132723`,
+          html: `
+<div style="font-family:'Segoe UI', Arial, sans-serif; max-width:580px; margin:0 auto; padding:20px; border:1px solid #cbd5e1; border-radius:8px;">
+  <div style="background-color:#0c2340; padding:16px 20px; border-radius:6px 6px 0 0;">
+    <h2 style="color:#ffffff; margin:0; font-size:18px;">V &amp; N Business Services</h2>
+    <span style="color:#fde68a; font-size:12px;">POSH Compliance Advisory Desk</span>
+  </div>
+  <div style="padding:20px; color:#1e293b; line-height:1.6;">
+    <p>Dear <strong>${escapeHtml(enquiry.contactPerson)}</strong>,</p>
+    <p>Thank you for contacting <strong>V &amp; N Business Services</strong> regarding POSH Compliance services for <strong>${escapeHtml(enquiry.organisationName)}</strong>.</p>
+    <div style="background-color:#f1f5f9; padding:12px 16px; border-left:4px solid #c59b27; border-radius:4px; margin:16px 0;">
+      <span style="font-size:12px; color:#64748b;">Enquiry Reference Ticket:</span>
+      <div style="font-size:16px; font-weight:700; color:#0c2340;">${escapeHtml(enquiry.ticketId)}</div>
+    </div>
+    <p>Our senior compliance advisors will examine your requirements and connect with you via email or phone.</p>
+    <p style="margin-top:24px; font-size:12px; color:#64748b; border-top:1px solid #e2e8f0; padding-top:12px;">
+      V &amp; N Business Services &bull; 37 South Ganesh Nagar, Delhi &bull; Tel: +91 9716132723
+    </p>
+  </div>
+</div>`,
+        })
+        .catch((ackErr) => {
+          console.warn(
+            `[EmailService] Customer acknowledgement could not be dispatched for ${enquiry.ticketId}:`,
+            ackErr.message,
+          );
+        });
+    }
+
+    return {
+      success: true,
+      status: "SENT",
+      messageId: info.messageId,
+    };
+  } catch (err) {
+    console.error(
+      `[EmailService] Failed to send POSH Compliance email for Ticket ${enquiry.ticketId}:`,
+      err.message,
+    );
+    return {
+      success: false,
+      status: "FAILED",
+      error: err.message,
+    };
+  }
+}
+
 export default {
   sendEnquiryNotification,
   sendPoshNotification,
+  sendPoshComplianceNotification,
   verifyTransport,
 };

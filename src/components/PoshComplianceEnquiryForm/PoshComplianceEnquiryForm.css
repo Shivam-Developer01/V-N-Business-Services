@@ -1,0 +1,405 @@
+/* POSH Compliance Business Enquiry Form Styling */
+
+.posh-biz-form {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: 0 4px 20px rgba(12, 35, 64, 0.05);
+}
+
+@media (min-width: 768px) {
+  .posh-biz-form {
+    padding: var(--space-10);
+  }
+}
+
+.posh-biz-form-header {
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-6);
+  border-bottom: 2px solid var(--color-border-subtle);
+}
+
+.posh-biz-form-eyebrow {
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-gold);
+  margin-bottom: var(--space-2);
+}
+
+.posh-biz-form-title {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-primary-navy);
+  margin-bottom: var(--space-3);
+  letter-spacing: -0.01em;
+}
+
+.posh-biz-form-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-relaxed);
+  margin: 0;
+}
+
+.posh-biz-error-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #ef4444;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: #b91c1c;
+  margin-bottom: var(--space-6);
+}
+
+/* Fieldsets */
+.posh-biz-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 var(--space-8) 0;
+}
+
+.posh-biz-legend {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-primary-navy);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border-subtle);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.fieldset-helper-text {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: -0.5rem;
+  margin-bottom: var(--space-4);
+}
+
+/* Grids */
+.posh-biz-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .posh-biz-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.posh-biz-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .posh-biz-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Checkbox Cards */
+.posh-checkbox-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .posh-checkbox-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.posh-checkbox-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.posh-checkbox-card:hover {
+  background-color: #ffffff;
+  border-color: var(--color-border-medium);
+}
+
+.posh-checkbox-card.is-checked {
+  background-color: #f0fdf4;
+  border-color: #86efac;
+}
+
+.posh-checkbox-input {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary-navy);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.posh-checkbox-text {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-main);
+  line-height: 1.4;
+}
+
+.posh-checkbox-card.is-checked .posh-checkbox-text {
+  color: #166534;
+  font-weight: var(--weight-semibold);
+}
+
+/* Textarea & Hints */
+.textarea-hint {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+  margin-top: var(--space-2);
+  line-height: 1.4;
+}
+
+.required-star {
+  color: #dc2626;
+  margin-left: 2px;
+}
+
+.optional-tag {
+  font-size: var(--text-xs);
+  font-weight: normal;
+  color: var(--color-text-light);
+  margin-left: var(--space-1);
+}
+
+.field-error-msg {
+  display: block;
+  font-size: 0.75rem;
+  color: #dc2626;
+  margin-top: var(--space-1);
+  font-weight: var(--weight-medium);
+}
+
+.input-error {
+  border-color: #dc2626 !important;
+  background-color: #fef2f2;
+}
+
+/* Submit Row */
+.posh-biz-submit-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+@media (min-width: 640px) {
+  .posh-biz-submit-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.posh-submit-btn {
+  min-width: 280px;
+  justify-content: center;
+}
+
+.posh-biz-direct-contact {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.direct-phone-link {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-primary-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: 2px;
+}
+
+.direct-phone-link:hover {
+  color: var(--color-accent-gold);
+}
+
+/* Success Card */
+.posh-biz-success-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-medium);
+  border-top: 4px solid #16a34a;
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: 0 10px 30px rgba(12, 35, 64, 0.08);
+}
+
+@media (min-width: 768px) {
+  .posh-biz-success-card {
+    padding: var(--space-10);
+  }
+}
+
+.posh-biz-success-header {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.posh-biz-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-full);
+  background-color: #dcfce7;
+  color: #15803d;
+  font-size: 1.75rem;
+  margin-bottom: var(--space-3);
+}
+
+.posh-biz-success-title {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-primary-navy);
+  margin-bottom: var(--space-2);
+}
+
+.posh-biz-success-subtitle {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.posh-biz-ticket-box {
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid #2563eb;
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-6);
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.ticket-box-label {
+  display: block;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: var(--weight-bold);
+  color: #1e40af;
+  margin-bottom: 4px;
+}
+
+.ticket-box-number {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-primary-navy);
+  letter-spacing: 0.02em;
+}
+
+.ticket-box-hint {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin: var(--space-1) 0 0;
+}
+
+.posh-biz-summary-table {
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.summary-row {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: var(--text-sm);
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+@media (min-width: 640px) {
+  .summary-row {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .summary-label {
+    width: 35%;
+    font-weight: var(--weight-semibold);
+    color: var(--color-primary-navy);
+  }
+  .summary-value {
+    width: 65%;
+    color: var(--color-text-main);
+  }
+}
+
+.posh-biz-next-steps {
+  margin-bottom: var(--space-8);
+}
+
+.next-steps-title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-primary-navy);
+  margin-bottom: var(--space-3);
+}
+
+.next-steps-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-relaxed);
+}
+
+.next-steps-list li {
+  margin-bottom: var(--space-2);
+}
+
+.posh-biz-success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: center;
+  margin-bottom: var(--space-6);
+}
+
+.posh-biz-discreet-note {
+  padding: var(--space-4);
+  background-color: #f8fafc;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+  line-height: 1.5;
+}

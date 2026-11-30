@@ -235,7 +235,7 @@ export function ServiceDetail() {
                   </div>
                   <div className="enquiry-banner-actions">
                     <Link
-                      to={`/contact?service=${serviceId}`}
+                      to={item?.enquiryPath || `/contact?service=${serviceId}`}
                       className="btn btn-secondary"
                     >
                       Make an Enquiry

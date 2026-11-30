@@ -51,7 +51,15 @@ export function About() {
               <div className="pillar-letter">C</div>
               <h3 className="pillar-title">HR &amp; Advisory</h3>
               <p className="pillar-text">
-                Assisting organisations with payroll processing, candidate sourcing, departmental audits, workplace policies, POSH compliance support, manpower supply, and commercial agreement drafting.
+                Assisting organisations with payroll processing, candidate sourcing, departmental audits, workplace policies, manpower supply, and commercial agreement drafting.
+              </p>
+            </div>
+
+            <div className="pillar-card">
+              <div className="pillar-letter">D</div>
+              <h3 className="pillar-title">POSH Compliance</h3>
+              <p className="pillar-text">
+                Providing comprehensive organizational assistance with POSH policy development, annual return filing, compliance advisory, departmental notices and communication, statutory POSH posters, and organizational training and guidance.
               </p>
             </div>
           </div>

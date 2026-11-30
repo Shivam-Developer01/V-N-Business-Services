@@ -13,7 +13,7 @@ export function Contact() {
           <span className="section-eyebrow">Client Communications &amp; Enquiries</span>
           <h1 className="contact-title">Contact &amp; Service Enquiry Desk</h1>
           <p className="contact-lead">
-            Connect with V &amp; N Business Services for technical construction guidance, municipal permissions, and statutory compliance advisory.
+            Connect with V &amp; N Business Services for construction and technical consultancy, licensing and statutory compliance, HR and business advisory, and specialised POSH compliance support.
           </p>
         </div>
       </section>

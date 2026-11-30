@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { serviceCategories } from '../../config/servicesData';
 import { siteConfig } from '../../config/siteConfig';
 import { WhatsAppButton } from '../../components/WhatsAppButton/WhatsAppButton';
+import { PoshComplianceEnquiryForm } from '../../components/PoshComplianceEnquiryForm/PoshComplianceEnquiryForm';
 import poshHeroImg from '../../assets/homepage/posh-compliance.jpeg';
 import './PoshCompliancePage.css';
 
@@ -27,7 +28,7 @@ export function PoshCompliancePage() {
             <div className="service-hero-badges">
               <span className="division-badge">Division D</span>
               <span className="division-status-active">Active Service Division</span>
-              <span className="badge-confidential">Confidential Advisory</span>
+              <span className="badge-confidential">Corporate Compliance</span>
             </div>
             <h1 className="service-detail-title">
               Prevention of Sexual Harassment (POSH) Compliance Services
@@ -55,9 +56,9 @@ export function PoshCompliancePage() {
                 <strong>V &amp; N Business Services</strong> assists organisations throughout Delhi and the National Capital Region in establishing clear workplace policies, constituting Internal Committees (IC), conducting employee sensitisation, preparing annual return filings, and communicating with statutory district departments.
               </p>
               <div className="posh-intro-callout">
-                <span className="callout-icon" aria-hidden="true">🔒</span>
+                <span className="callout-icon" aria-hidden="true">📋</span>
                 <div>
-                  <strong>Strict Confidentiality Notice:</strong> All POSH advisory discussions, committee orientations, and enquiry assistance are handled through our dedicated confidential channel by authorised senior advisors.
+                  <strong>Organizational Compliance Support:</strong> We assist employers with corporate policy framing, IC external member advisory, employee workshops, and official annual filings.
                 </div>
               </div>
             </div>
@@ -118,9 +119,9 @@ export function PoshCompliancePage() {
 
                 <div className="offering-card-footer">
                   <Link
-                    to="/posh-support/enquiry"
+                    to={`/services/posh-compliance/enquiry?service=${encodeURIComponent(item.title)}`}
                     className="btn btn-primary btn-xs"
-                    title="Enquire confidentially regarding this POSH offering"
+                    title="Enquire regarding this POSH offering"
                   >
                     Enquire for {item.shortTitle} &rarr;
                   </Link>
@@ -146,9 +147,9 @@ export function PoshCompliancePage() {
             <div className="support-step-item">
               <div className="step-marker">1</div>
               <div className="step-body">
-                <h3 className="step-title">Initial Confidential Discussion</h3>
+                <h3 className="step-title">Initial Compliance Consultation</h3>
                 <p className="step-desc">
-                  Reach out through our discreet POSH follow-up channel. An authorised senior advisor will review your enterprise size, workforce composition, existing policies, and multi-location structure.
+                  Submit an enquiry detailing your enterprise size, workforce composition, existing policies, and multi-location structure for tailored compliance evaluation.
                 </p>
               </div>
             </div>
@@ -186,15 +187,22 @@ export function PoshCompliancePage() {
         </div>
       </section>
 
-      {/* 5. Prominent Confidential Enquiry CTA & Contact Banner */}
-      <section className="section section-subtle posh-cta-section">
+      {/* 5. Embedded Dedicated POSH Compliance Enquiry Form */}
+      <section className="section section-subtle" id="enquiry-form">
+        <div className="container container-narrow">
+          <PoshComplianceEnquiryForm />
+        </div>
+      </section>
+
+      {/* 6. Contact & WhatsApp Strip */}
+      <section className="section posh-cta-section">
         <div className="container">
           <div className="posh-cta-banner">
             <div className="posh-cta-content">
-              <span className="dedicated-badge-pill">Dedicated POSH Channel</span>
-              <h2 className="posh-cta-title">Request Confidential POSH Compliance Advisory</h2>
+              <span className="dedicated-badge-pill">Direct Advisory Desk</span>
+              <h2 className="posh-cta-title">Connect with Our POSH Compliance Advisors</h2>
               <p className="posh-cta-desc">
-                Whether you need to draft your first POSH policy, constitute your Internal Committee, or file your mandatory Annual Return, our dedicated team is here to guide your organisation.
+                Need urgent assistance with an annual filing deadline, department notice review, or committee training? Contact our consultancy team directly.
               </p>
               
               <div className="posh-office-details">
@@ -208,7 +216,7 @@ export function PoshCompliancePage() {
                   </a>
                 </div>
                 <div className="posh-detail-line">
-                  <strong>General Inquiries:</strong>{' '}
+                  <strong>Official Email:</strong>{' '}
                   <a href={siteConfig.contact.emailLink} className="posh-link">
                     {siteConfig.contact.email}
                   </a>
@@ -218,17 +226,17 @@ export function PoshCompliancePage() {
 
             <div className="posh-cta-actions">
               <Link
-                to="/posh-support/enquiry"
+                to="/services/posh-compliance/enquiry"
                 className="btn btn-secondary btn-lg"
                 id="posh-page-main-cta"
               >
-                Open Confidential POSH Enquiry Form &rarr;
+                Open Full Enquiry Form &rarr;
               </Link>
               <div className="posh-whatsapp-wrap">
                 <WhatsAppButton label="WhatsApp Advisory" />
               </div>
               <span className="posh-cta-note">
-                🔒 Privacy Assured: General enquiry forms never accept sensitive POSH matters.
+                Notice: For confidential complaint-related matters, use our <Link to="/posh-support/enquiry" style={{ color: 'var(--color-primary-navy)', fontWeight: 600, textDecoration: 'underline' }}>Discreet Follow-up Channel</Link>.
               </span>
             </div>
           </div>

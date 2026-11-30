@@ -4,6 +4,7 @@ import cors from "cors";
 import { env } from "./config/env.js";
 import enquiryRoutes from "./routes/enquiryRoutes.js";
 import poshRoutes from "./routes/poshRoutes.js";
+import poshComplianceRoutes from "./routes/poshComplianceRoutes.js";
 
 export const app = express();
 
@@ -55,6 +56,7 @@ app.use(express.urlencoded({ extended: true, limit: "50kb" }));
 // 4. API Routes
 app.use("/api", enquiryRoutes);
 app.use("/api", poshRoutes);
+app.use("/api", poshComplianceRoutes);
 
 // 5. 404 Handler for undefined API routes
 app.use("/api", (req, res) => {

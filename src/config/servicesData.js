@@ -440,7 +440,8 @@ export const serviceCategories = [
     shortTitle: 'POSH Compliance',
     path: '/services/posh-compliance',
     isComingSoon: false,
-    requiresDedicatedRoute: true,
+    requiresDedicatedRoute: false,
+    enquiryPath: '/services/posh-compliance/enquiry',
     description: 'Comprehensive Prevention of Sexual Harassment (POSH) compliance, documentation, committee constitution, policy formulation, training workshops, and annual reporting for commercial organisations.',
     items: [
       {
@@ -448,8 +449,9 @@ export const serviceCategories = [
         title: 'POSH Policy Making',
         shortTitle: 'Policy Making',
         path: '/services/posh-compliance/policy-making',
+        enquiryPath: '/services/posh-compliance/enquiry?service=POSH%20Policy%20Making',
         isComingSoon: false,
-        requiresDedicatedRoute: true,
+        requiresDedicatedRoute: false,
         summary: 'Drafting and customising tailored workplace POSH policies aligned with statutory requirements.',
         description: 'Assistance with formulating comprehensive workplace Prevention of Sexual Harassment policies tailored to your organizational structure, workforce demographics, and operational model.',
         covers: [
@@ -465,8 +467,9 @@ export const serviceCategories = [
         title: 'Annual Return Filing',
         shortTitle: 'Annual Return Filing',
         path: '/services/posh-compliance/annual-return-filing',
+        enquiryPath: '/services/posh-compliance/enquiry?service=Annual%20Return%20Filing',
         isComingSoon: false,
-        requiresDedicatedRoute: true,
+        requiresDedicatedRoute: false,
         summary: 'Preparation and submission guidance for annual POSH compliance reports to local authorities.',
         description: 'Structured procedural support for compiling, formatting, and filing the mandatory Annual POSH Report with designated district officers and local government authorities.',
         covers: [
@@ -479,11 +482,12 @@ export const serviceCategories = [
       },
       {
         id: 'posh-compliance-audit',
-        title: 'POSH Compliance',
-        shortTitle: 'POSH Compliance',
+        title: 'POSH Compliances',
+        shortTitle: 'POSH Compliances',
         path: '/services/posh-compliance/statutory-compliance',
+        enquiryPath: '/services/posh-compliance/enquiry?service=POSH%20Compliances',
         isComingSoon: false,
-        requiresDedicatedRoute: true,
+        requiresDedicatedRoute: false,
         summary: 'End-to-end statutory compliance advisory, Internal Committee (IC) constitution, and mandate tracking.',
         description: 'Comprehensive compliance guidance covering Internal Committee (IC) constitution, external member advisory, procedural compliance tracking, and governance support for employers.',
         covers: [
@@ -499,8 +503,9 @@ export const serviceCategories = [
         title: 'Reply to Notices and Communication with the Department',
         shortTitle: 'Reply to Notices & Dept Liaison',
         path: '/services/posh-compliance/notice-replies',
+        enquiryPath: '/services/posh-compliance/enquiry?service=Reply%20to%20Notices%20and%20Communication%20with%20the%20Department',
         isComingSoon: false,
-        requiresDedicatedRoute: true,
+        requiresDedicatedRoute: false,
         summary: 'Assistance in reviewing and responding to regulatory notices and department correspondence.',
         description: 'Professional guidance in understanding, drafting structured responses to, and maintaining procedural records for notices or queries received from government departments or inspection authorities.',
         covers: [
@@ -516,8 +521,9 @@ export const serviceCategories = [
         title: 'POSH Posters',
         shortTitle: 'POSH Posters',
         path: '/services/posh-compliance/posters',
+        enquiryPath: '/services/posh-compliance/enquiry?service=POSH%20Posters',
         isComingSoon: false,
-        requiresDedicatedRoute: true,
+        requiresDedicatedRoute: false,
         summary: 'Design and guidance on mandatory statutory awareness notices and workplace display posters.',
         description: 'Guidance on drafting and displaying statutory POSH awareness notices, committee details, and complaint procedures in prominent workplace locations as required by law.',
         covers: [
@@ -533,8 +539,9 @@ export const serviceCategories = [
         title: 'POSH Training and Guidance to Organisations',
         shortTitle: 'Training & Guidance',
         path: '/services/posh-compliance/training-guidance',
+        enquiryPath: '/services/posh-compliance/enquiry?service=POSH%20Training%20and%20Guidance%20to%20Organisations',
         isComingSoon: false,
-        requiresDedicatedRoute: true,
+        requiresDedicatedRoute: false,
         summary: 'Workplace awareness sessions, manager orientations, and Internal Committee skill workshops.',
         description: 'Structured training modules and orientation guidance designed to sensitize employees, guide managers, and equip Internal Committee members with procedural knowledge for fair handling.',
         covers: [
