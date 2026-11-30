@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout/Layout';
 import { Home } from './pages/Home/Home';
 
@@ -8,7 +8,6 @@ const About = lazy(() => import('./pages/About/About'));
 const ServicesOverview = lazy(() => import('./pages/Services/ServicesOverview'));
 const ServiceDetail = lazy(() => import('./pages/Services/ServiceDetail'));
 const Contact = lazy(() => import('./pages/Contact/Contact'));
-const PoshCompliancePage = lazy(() => import('./pages/Posh/PoshCompliancePage'));
 const PoshComplianceEnquiryPage = lazy(() => import('./pages/Posh/PoshComplianceEnquiryPage'));
 const PoshEnquiryPage = lazy(() => import('./pages/Posh/PoshEnquiryPage'));
 const NotFound = lazy(() => import('./pages/NotFound/NotFound'));
@@ -30,7 +29,7 @@ export function App() {
           <Route index element={<Home />} />
           <Route path="about" element={<Suspense fallback={<PageFallback />}><About /></Suspense>} />
           <Route path="services" element={<Suspense fallback={<PageFallback />}><ServicesOverview /></Suspense>} />
-          <Route path="services/posh-compliance" element={<Suspense fallback={<PageFallback />}><PoshCompliancePage /></Suspense>} />
+          <Route path="services/posh-compliance" element={<Navigate to="/services#posh-compliance" replace />} />
           <Route path="services/posh-compliance/enquiry" element={<Suspense fallback={<PageFallback />}><PoshComplianceEnquiryPage /></Suspense>} />
           <Route path="posh-compliance/enquiry" element={<Suspense fallback={<PageFallback />}><PoshComplianceEnquiryPage /></Suspense>} />
           <Route path="services/posh-compliance/:subId" element={<Suspense fallback={<PageFallback />}><ServiceDetail /></Suspense>} />

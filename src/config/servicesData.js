@@ -453,7 +453,7 @@ export const serviceCategories = [
     letter: 'D',
     title: 'POSH Compliance',
     shortTitle: 'POSH Compliance',
-    path: '/services/posh-compliance',
+    path: '/services#posh-compliance',
     isComingSoon: false,
     requiresDedicatedRoute: false,
     enquiryPath: '/services/posh-compliance/enquiry',

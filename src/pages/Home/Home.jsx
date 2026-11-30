@@ -267,8 +267,8 @@ export function Home() {
                   </div>
 
                   <div className="division-card-footer">
-                    <Link to="/services/posh-compliance" className="btn btn-primary btn-sm">
-                      View POSH Compliance Services &rarr;
+                    <Link to="/services#posh-compliance" className="btn btn-primary btn-sm">
+                      Browse POSH Compliance Catalogue &rarr;
                     </Link>
                   </div>
                 </div>
@@ -388,7 +388,7 @@ export function Home() {
                   <Link to="/services/posh-compliance/enquiry" className="btn btn-secondary">
                     Enquire for POSH Compliance &rarr;
                   </Link>
-                  <Link to="/services/posh-compliance" className="btn btn-outline">
+                  <Link to="/services#posh-compliance" className="btn btn-outline">
                     View Comprehensive Scope
                   </Link>
                 </div>

@@ -17,7 +17,7 @@ export function PoshComplianceEnquiryPage() {
             <span className="crumb-sep">/</span>
             <Link to="/services">Services</Link>
             <span className="crumb-sep">/</span>
-            <Link to="/services/posh-compliance">POSH Compliance</Link>
+            <Link to="/services#posh-compliance">POSH Compliance</Link>
             <span className="crumb-sep">/</span>
             <span className="crumb-current">Business Enquiry</span>
           </nav>

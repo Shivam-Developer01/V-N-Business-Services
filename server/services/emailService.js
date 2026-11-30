@@ -1,33 +1,194 @@
-import nodemailer from "nodemailer";
 import { env } from "../config/env.js";
 
-let transporter = null;
+const BREVO_EMAIL_API_URL = "https://api.brevo.com/v3/smtp/email";
+const BREVO_ACCOUNT_API_URL = "https://api.brevo.com/v3/account";
 
 /**
- * Initializes or returns the cached Nodemailer SMTP transporter
+ * Dispatches a transactional email using Brevo's official v3 API
+ *
+ * @param {Object} options
+ * @param {Array<{ email: string, name?: string }> | string} options.to - Recipient or array of recipients
+ * @param {string} options.subject - Subject line
+ * @param {string} options.htmlContent - Formatted HTML email body
+ * @param {string} [options.textContent] - Plain text fallback alternative
+ * @param {{ email: string, name?: string } | string} [options.replyTo] - Reply-To contact
+ * @returns {Promise<{ success: boolean, status: string, messageId?: string, error?: string }>}
  */
-function getTransporter() {
-  if (transporter) return transporter;
-
-  if (!env.isSmtpConfigured()) {
-    return null;
+async function sendBrevoTransactionalEmail({
+  to,
+  subject,
+  htmlContent,
+  textContent,
+  replyTo,
+}) {
+  if (!env.isEmailConfigured()) {
+    console.warn(
+      "[EmailService] Brevo API credentials (BREVO_API_KEY, EMAIL_FROM_ADDRESS) are not configured in environment variables.",
+    );
+    return {
+      success: false,
+      status: "FAILED",
+      error:
+        "Brevo API credentials (BREVO_API_KEY, EMAIL_FROM_ADDRESS) are not configured in environment variables.",
+    };
   }
 
-  transporter = nodemailer.createTransport({
-    host: env.SMTP_HOST,
-    port: env.SMTP_PORT,
-    secure: env.SMTP_SECURE, // true for 465, false for 587
-    auth: {
-      user: env.SMTP_USER,
-      pass: env.SMTP_PASS,
-    },
-    // Reasonable timeouts
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 15000,
-  });
+  const sender = {
+    name: env.EMAIL_FROM_NAME || "V & N Business Services",
+    email: env.EMAIL_FROM_ADDRESS.trim(),
+  };
 
-  return transporter;
+  let recipients = [];
+  if (Array.isArray(to)) {
+    recipients = to
+      .map((r) =>
+        typeof r === "string"
+          ? { email: r.trim() }
+          : { email: r.email?.trim(), name: r.name },
+      )
+      .filter((r) => Boolean(r.email));
+  } else if (typeof to === "string" && to.trim()) {
+    recipients = [{ email: to.trim() }];
+  } else if (to && to.email) {
+    recipients = [{ email: to.email.trim(), name: to.name }];
+  }
+
+  if (recipients.length === 0) {
+    return {
+      success: false,
+      status: "FAILED",
+      error: "No valid recipient email address provided.",
+    };
+  }
+
+  let replyToObj;
+  if (typeof replyTo === "string" && replyTo.trim()) {
+    replyToObj = { email: replyTo.trim() };
+  } else if (replyTo && replyTo.email) {
+    replyToObj = { email: replyTo.email.trim(), name: replyTo.name };
+  }
+
+  const payload = {
+    sender,
+    to: recipients,
+    subject,
+    htmlContent,
+    textContent: textContent || undefined,
+  };
+
+  if (replyToObj) {
+    payload.replyTo = replyToObj;
+  }
+
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+    const response = await fetch(BREVO_EMAIL_API_URL, {
+      method: "POST",
+      headers: {
+        accept: "application/json",
+        "content-type": "application/json",
+        "api-key": env.BREVO_API_KEY.trim(),
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+
+    clearTimeout(timeoutId);
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      const errorMsg =
+        data.message ||
+        `Brevo Transactional Email API responded with HTTP status ${response.status}`;
+      console.error(
+        `[EmailService] Brevo API rejected email dispatch (HTTP ${response.status}):`,
+        errorMsg,
+      );
+      return {
+        success: false,
+        status: "FAILED",
+        error: errorMsg,
+      };
+    }
+
+    const messageId =
+      data.messageId ||
+      (Array.isArray(data.messageIds) && data.messageIds[0]) ||
+      "brevo-accepted";
+
+    return {
+      success: true,
+      status: "SENT",
+      messageId,
+    };
+  } catch (err) {
+    const isTimeout = err.name === "AbortError";
+    const errorMsg = isTimeout
+      ? "Brevo API connection timed out after 15 seconds."
+      : err.message;
+    console.error(
+      "[EmailService] Failed to dispatch transactional email via Brevo API:",
+      errorMsg,
+    );
+    return {
+      success: false,
+      status: "FAILED",
+      error: errorMsg,
+    };
+  }
+}
+
+/**
+ * Validates Brevo API connectivity and account authentication
+ * @returns {Promise<{ configured: boolean, verified: boolean, error?: string }>}
+ */
+export async function verifyTransport() {
+  if (!env.isEmailConfigured()) {
+    return {
+      configured: false,
+      verified: false,
+      error:
+        "Brevo credentials (BREVO_API_KEY, EMAIL_FROM_ADDRESS) not configured in environment variables.",
+    };
+  }
+
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+    const response = await fetch(BREVO_ACCOUNT_API_URL, {
+      method: "GET",
+      headers: {
+        accept: "application/json",
+        "api-key": env.BREVO_API_KEY.trim(),
+      },
+      signal: controller.signal,
+    });
+
+    clearTimeout(timeoutId);
+
+    if (response.ok) {
+      return { configured: true, verified: true };
+    }
+
+    const data = await response.json().catch(() => ({}));
+    return {
+      configured: true,
+      verified: false,
+      error:
+        data.message ||
+        `Brevo Account verification returned HTTP status ${response.status}`,
+    };
+  } catch (err) {
+    return {
+      configured: true,
+      verified: false,
+      error: err.message,
+    };
+  }
 }
 
 /**
@@ -80,31 +241,22 @@ const FIELD_LABEL_MAP = {
 };
 
 /**
- * Sends a corporate enquiry notification to the business inbox
- * @param {Object} enquiry - The saved Mongoose Enquiry document
- * @returns {Promise<{ success: boolean, status: string, error?: string }>}
+ * Sends a corporate enquiry notification to the business inbox via Brevo
+ * Also dispatches a customer acknowledgement email if an email address was provided.
+ *
+ * @param {Object} enquiry - The enquiry record
+ * @returns {Promise<{ success: boolean, status: string, error?: string, messageId?: string }>}
  */
 export async function sendEnquiryNotification(enquiry) {
-  // If SMTP is not configured in this environment, record status safely without crashing
-  if (!env.isSmtpConfigured()) {
+  if (!env.isEmailConfigured()) {
     console.warn(
-      `[EmailService] SMTP credentials not configured. Skipping email dispatch for Ticket ${enquiry.ticketId}. ` +
-        `Enquiry remains safely stored in MongoDB.`,
+      `[EmailService] Brevo credentials not configured. Skipping email dispatch for Ticket ${enquiry.ticketId}.`,
     );
     return {
       success: false,
       status: "FAILED",
       error:
-        "SMTP credentials (SMTP_HOST, SMTP_USER, SMTP_PASS) are not configured in environment variables.",
-    };
-  }
-
-  const mailTransporter = getTransporter();
-  if (!mailTransporter) {
-    return {
-      success: false,
-      status: "FAILED",
-      error: "Unable to initialize SMTP transport.",
+        "Brevo email credentials (BREVO_API_KEY, EMAIL_FROM_ADDRESS) are not configured in environment variables.",
     };
   }
 
@@ -272,71 +424,80 @@ ${escapeHtml(enquiry.requirementDescription)}
 </html>
 `;
 
-  try {
-    const recipients = [env.BUSINESS_EMAIL];
-    if (env.BUSINESS_EMAIL !== "vnbusinessservices@gmail.com") {
-      recipients.push("vnbusinessservices@gmail.com");
-    }
+  const recipients = [env.BUSINESS_EMAIL];
+  if (env.BUSINESS_EMAIL !== "vnbusinessservices@gmail.com") {
+    recipients.push("vnbusinessservices@gmail.com");
+  }
 
-    const info = await mailTransporter.sendMail({
-      from: env.EMAIL_FROM || `"V & N Business Services" <${env.SMTP_USER}>`,
-      to: recipients,
-      replyTo: enquiry.email,
-      subject: subject,
-      text: textBody,
-      html: htmlBody,
-    });
+  const dispatchResult = await sendBrevoTransactionalEmail({
+    to: recipients,
+    replyTo: enquiry.email ? { email: enquiry.email, name: enquiry.fullName } : undefined,
+    subject,
+    htmlContent: htmlBody,
+    textContent: textBody,
+  });
 
-    console.log(
-      `[EmailService] Notification sent for Ticket ${enquiry.ticketId}. MessageId: ${info.messageId}`,
-    );
-    return {
-      success: true,
-      status: "SENT",
-      messageId: info.messageId,
-    };
-  } catch (err) {
+  if (!dispatchResult.success) {
     console.error(
       `[EmailService] Failed to send email for Ticket ${enquiry.ticketId}:`,
-      err.message,
+      dispatchResult.error,
     );
-    return {
-      success: false,
-      status: "FAILED",
-      error: err.message,
-    };
+    return dispatchResult;
   }
+
+  console.log(
+    `[EmailService] Notification sent for Ticket ${enquiry.ticketId}. MessageId: ${dispatchResult.messageId}`,
+  );
+
+  // Customer acknowledgement (best effort)
+  if (enquiry.email) {
+    sendBrevoTransactionalEmail({
+      to: [{ email: enquiry.email, name: enquiry.fullName }],
+      subject: `Enquiry Acknowledgement: ${enquiry.ticketId} — V & N Business Services`,
+      textContent: `Dear ${enquiry.fullName},\n\nThank you for reaching out to V & N Business Services regarding ${enquiry.serviceName}.\n\nYour enquiry has been registered under ticket reference: ${enquiry.ticketId}.\nOur technical and advisory team will review your requirements and get in touch with you shortly.\n\nWarm regards,\nV & N Business Services\nOffice: 37 South Ganesh Nagar, Delhi\nPhone: +91 9716132723`,
+      htmlContent: `
+<div style="font-family:'Segoe UI', Arial, sans-serif; max-width:580px; margin:0 auto; padding:20px; border:1px solid #cbd5e1; border-radius:8px;">
+  <div style="background-color:#0c2340; padding:16px 20px; border-radius:6px 6px 0 0;">
+    <h2 style="color:#ffffff; margin:0; font-size:18px;">V &amp; N Business Services</h2>
+    <span style="color:#fde68a; font-size:12px;">Corporate Consultation Desk</span>
+  </div>
+  <div style="padding:20px; color:#1e293b; line-height:1.6;">
+    <p>Dear <strong>${escapeHtml(enquiry.fullName)}</strong>,</p>
+    <p>Thank you for reaching out to <strong>V &amp; N Business Services</strong> regarding <strong>${escapeHtml(enquiry.serviceName)}</strong>.</p>
+    <div style="background-color:#f1f5f9; padding:12px 16px; border-left:4px solid #c59b27; border-radius:4px; margin:16px 0;">
+      <span style="font-size:12px; color:#64748b;">Enquiry Reference Ticket:</span>
+      <div style="font-size:16px; font-weight:700; color:#0c2340;">${escapeHtml(enquiry.ticketId)}</div>
+    </div>
+    <p>Our consulting team will review your details and contact you via your preferred communication method.</p>
+    <p style="margin-top:24px; font-size:12px; color:#64748b; border-top:1px solid #e2e8f0; padding-top:12px;">
+      V &amp; N Business Services &bull; 37 South Ganesh Nagar, Delhi &bull; Tel: +91 9716132723
+    </p>
+  </div>
+</div>`,
+    }).catch((ackErr) => {
+      console.warn(
+        `[EmailService] Customer acknowledgement could not be dispatched for Ticket ${enquiry.ticketId}:`,
+        ackErr.message,
+      );
+    });
+  }
+
+  return {
+    success: true,
+    status: "SENT",
+    messageId: dispatchResult.messageId,
+  };
 }
 
 /**
- * Validates the SMTP transport connection
- * @returns {Promise<{ configured: boolean, verified: boolean, error?: string }>}
- */
-export async function verifyTransport() {
-  const mailTransporter = getTransporter();
-  if (!mailTransporter) {
-    return {
-      configured: false,
-      verified: false,
-      error: "SMTP credentials not configured.",
-    };
-  }
-  try {
-    const verified = await mailTransporter.verify();
-    return { configured: true, verified: Boolean(verified) };
-  } catch (err) {
-    return { configured: true, verified: false, error: err.message };
-  }
-}
-
-/**
- * Sends a discreet POSH follow-up notification ONLY to the designated POSH_NOTIFICATION_EMAIL
-
+ * Sends a discreet POSH follow-up notification ONLY to the designated POSH_NOTIFICATION_EMAIL via Brevo.
+ *
  * Never falls back to the generic business inbox.
  * Never includes complaint narratives, allegations, or party names.
+ * Does not dispatch a customer acknowledgement email (to preserve requester safety).
  *
- * @param {Object} poshRequest - The saved Mongoose PoshRequest document
- * @returns {Promise<{ success: boolean, status: string, error?: string }>}
+ * @param {Object} poshRequest - The POSH request document
+ * @returns {Promise<{ success: boolean, status: string, error?: string, messageId?: string, recipient?: string }>}
  */
 export async function sendPoshNotification(poshRequest) {
   // 1. Dedicated recipient verification
@@ -363,25 +524,16 @@ export async function sendPoshNotification(poshRequest) {
 
   const poshRecipient = rawRecipient;
 
-  // 2. SMTP transport verification
-  if (!env.isSmtpConfigured()) {
+  // 2. Brevo service verification
+  if (!env.isEmailConfigured()) {
     console.warn(
-      `[PoshNotification] SMTP credentials unconfigured. Skipping email dispatch for Reference ${poshRequest.referenceId}.`,
+      `[PoshNotification] Brevo credentials unconfigured. Skipping email dispatch for Reference ${poshRequest.referenceId}.`,
     );
     return {
       success: false,
       status: "FAILED",
       error:
-        "SMTP transport credentials are not configured in environment variables.",
-    };
-  }
-
-  const mailTransporter = getTransporter();
-  if (!mailTransporter) {
-    return {
-      success: false,
-      status: "FAILED",
-      error: "Unable to initialize SMTP transport.",
+        "Brevo email credentials (BREVO_API_KEY, EMAIL_FROM_ADDRESS) are not configured in environment variables.",
     };
   }
 
@@ -511,67 +663,56 @@ their specified safe channel and time window.
 </html>
 `.trim();
 
-  try {
-    const info = await mailTransporter.sendMail({
-      from: env.EMAIL_FROM,
-      to: poshRecipient,
-      subject,
-      text: textBody,
-      html: htmlBody,
-    });
+  const dispatchResult = await sendBrevoTransactionalEmail({
+    to: [{ email: poshRecipient, name: "Confidential POSH Advisory Desk" }],
+    subject,
+    htmlContent: htmlBody,
+    textContent: textBody,
+  });
 
-    console.log(
-      `[PoshNotification] Notification sent for Reference ${poshRequest.referenceId}. MessageId: ${info.messageId}`,
-    );
-
-    return {
-      success: true,
-      status: "SENT",
-      messageId: info.messageId,
-      recipient: poshRecipient,
-    };
-  } catch (err) {
+  if (!dispatchResult.success) {
     console.error(
-      `[PoshNotification] SMTP dispatch error for ${poshRequest.referenceId}:`,
-      err.message,
+      `[PoshNotification] Brevo dispatch error for ${poshRequest.referenceId}:`,
+      dispatchResult.error,
     );
-    return {
-      success: false,
-      status: "FAILED",
-      error: err.message,
-    };
+    return dispatchResult;
   }
+
+  console.log(
+    `[PoshNotification] Notification sent for Reference ${poshRequest.referenceId}. MessageId: ${dispatchResult.messageId}`,
+  );
+
+  return {
+    success: true,
+    status: "SENT",
+    messageId: dispatchResult.messageId,
+    recipient: poshRecipient,
+  };
 }
 
 /**
- * Sends a POSH Compliance business enquiry notification to the business advisory inbox.
- * Also dispatches customer acknowledgement email if SMTP is configured.
+ * Sends a POSH Compliance business enquiry notification to the business advisory inbox via Brevo.
+ * Also dispatches a customer acknowledgement email if email was provided.
  *
  * @param {Object} enquiry - The POSH compliance enquiry record
  * @returns {Promise<{ success: boolean, status: string, error?: string, messageId?: string }>}
  */
 export async function sendPoshComplianceNotification(enquiry) {
-  if (!env.isSmtpConfigured()) {
+  if (!env.isEmailConfigured()) {
     console.warn(
-      `[EmailService] SMTP credentials not configured. Skipping email dispatch for POSH Compliance Ticket ${enquiry.ticketId}.`,
+      `[EmailService] Brevo credentials not configured. Skipping email dispatch for POSH Compliance Ticket ${enquiry.ticketId}.`,
     );
     return {
       success: false,
       status: "FAILED",
-      error: "SMTP credentials are not configured in environment variables.",
+      error:
+        "Brevo credentials (BREVO_API_KEY, EMAIL_FROM_ADDRESS) are not configured in environment variables.",
     };
   }
 
-  const mailTransporter = getTransporter();
-  if (!mailTransporter) {
-    return {
-      success: false,
-      status: "FAILED",
-      error: "Unable to initialize SMTP transport.",
-    };
-  }
-
-  const formattedDate = new Date(enquiry.createdAt || Date.now()).toLocaleString("en-IN", {
+  const formattedDate = new Date(
+    enquiry.createdAt || Date.now(),
+  ).toLocaleString("en-IN", {
     timeZone: "Asia/Kolkata",
     dateStyle: "medium",
     timeStyle: "short",
@@ -618,34 +759,37 @@ ADDITIONAL INFORMATION / MESSAGE:
 ${enquiry.message || "None provided"}
 
 =============================================================
-Office Address: 37 South Ganesh Nagar, Delhi • Phone: +91 9716132723
+This notification was generated from the V & N Business Services POSH Compliance dedicated portal.
+Delhi Office: 37 South Ganesh Nagar, Delhi | Phone: +91 9716132723
 `.trim();
 
   // HTML Email Body
   const htmlBody = `
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <title>${escapeHtml(subject)}</title>
 </head>
-<body style="margin:0; padding:20px; background-color:#f1f5f9; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color:#1e293b;">
-  <div style="max-width:640px; margin:0 auto; background-color:#ffffff; border-radius:8px; border:1px solid #cbd5e1; overflow:hidden;">
+<body style="font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height:1.6; color:#1e293b; background-color:#f1f5f9; margin:0; padding:24px;">
+  <div style="max-width:640px; margin:0 auto; background-color:#ffffff; border:1px solid #cbd5e1; border-radius:8px; overflow:hidden; box-shadow:0 4px 6px -1px rgba(12,35,64,0.08);">
     
     <!-- Header -->
-    <div style="background-color:#0c2340; padding:24px 28px; border-bottom:3px solid #c59b27;">
-      <span style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:#fde68a; font-weight:700;">Division D &bull; POSH Compliance Enquiry</span>
-      <h1 style="color:#ffffff; font-size:20px; margin:6px 0 0 0; font-weight:600;">Workplace POSH Compliance Request</h1>
+    <div style="background-color:#0c2340; color:#ffffff; padding:20px 24px; border-bottom:3px solid #c59b27;">
+      <span style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#fde68a; font-weight:700;">Division D: POSH Compliance</span>
+      <h1 style="margin:4px 0 0; font-size:20px; font-weight:700; letter-spacing:-0.02em;">Corporate POSH Compliance Enquiry</h1>
     </div>
 
-    <div style="padding:24px;">
-      <!-- Ticket Box -->
-      <div style="background-color:#eff6ff; border-left:4px solid #1d4ed8; padding:12px 16px; border-radius:4px; margin-bottom:20px;">
-        <span style="font-size:12px; color:#1e40af; font-weight:600;">Enquiry Reference Ticket</span>
-        <div style="font-size:18px; font-weight:700; color:#0c2340; margin-top:2px;">${escapeHtml(enquiry.ticketId)}</div>
-      </div>
+    <!-- Ticket Strip -->
+    <div style="background-color:#f8fafc; padding:12px 24px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:13px; color:#64748b;">Ticket Reference ID:</span>
+      <span style="font-size:15px; font-weight:700; color:#0c2340; background-color:#e0f2fe; padding:2px 8px; border-radius:4px; letter-spacing:0.04em;">${escapeHtml(enquiry.ticketId)}</span>
+    </div>
 
-      <!-- Organisation & Contact Information -->
+    <!-- Body Content -->
+    <div style="padding:24px;">
+      
+      <!-- Organisation Information -->
       <h2 style="font-size:14px; text-transform:uppercase; letter-spacing:0.06em; color:#c59b27; margin:0 0 12px; border-bottom:1px solid #e2e8f0; padding-bottom:6px;">
         1. Organisation &amp; Contact Details
       </h2>
@@ -715,34 +859,38 @@ ${escapeHtml(enquiry.message || "No additional notes provided.")}
 </html>
 `.trim();
 
-  try {
-    const recipients = [env.BUSINESS_EMAIL];
-    if (env.BUSINESS_EMAIL !== "vnbusinessservices@gmail.com") {
-      recipients.push("vnbusinessservices@gmail.com");
-    }
+  const recipients = [env.BUSINESS_EMAIL];
+  if (env.BUSINESS_EMAIL !== "vnbusinessservices@gmail.com") {
+    recipients.push("vnbusinessservices@gmail.com");
+  }
 
-    const info = await mailTransporter.sendMail({
-      from: env.EMAIL_FROM || `"V & N Business Services" <${env.SMTP_USER}>`,
-      to: recipients,
-      replyTo: enquiry.email,
-      subject,
-      text: textBody,
-      html: htmlBody,
-    });
+  const dispatchResult = await sendBrevoTransactionalEmail({
+    to: recipients,
+    replyTo: enquiry.email ? { email: enquiry.email, name: enquiry.contactPerson } : undefined,
+    subject,
+    htmlContent: htmlBody,
+    textContent: textBody,
+  });
 
-    console.log(
-      `[EmailService] POSH Compliance notification sent for Ticket ${enquiry.ticketId}. MessageId: ${info.messageId}`,
+  if (!dispatchResult.success) {
+    console.error(
+      `[EmailService] Failed to send POSH Compliance email for Ticket ${enquiry.ticketId}:`,
+      dispatchResult.error,
     );
+    return dispatchResult;
+  }
 
-    // Optional customer acknowledgement (best effort)
-    if (enquiry.email) {
-      mailTransporter
-        .sendMail({
-          from: env.EMAIL_FROM || `"V & N Business Services" <${env.SMTP_USER}>`,
-          to: enquiry.email,
-          subject: `Enquiry Received: ${enquiry.ticketId} — POSH Compliance Services`,
-          text: `Dear ${enquiry.contactPerson},\n\nThank you for reaching out to V & N Business Services regarding POSH Compliance support for ${enquiry.organisationName}.\n\nYour enquiry has been assigned reference ticket: ${enquiry.ticketId}.\nOur senior compliance team will review your selected service requirements and contact you shortly.\n\nWarm regards,\nV & N Business Services\nOffice: 37 South Ganesh Nagar, Delhi\nPhone: +91 9716132723`,
-          html: `
+  console.log(
+    `[EmailService] POSH Compliance notification sent for Ticket ${enquiry.ticketId}. MessageId: ${dispatchResult.messageId}`,
+  );
+
+  // Optional customer acknowledgement (best effort)
+  if (enquiry.email) {
+    sendBrevoTransactionalEmail({
+      to: [{ email: enquiry.email, name: enquiry.contactPerson }],
+      subject: `Enquiry Received: ${enquiry.ticketId} — POSH Compliance Services`,
+      textContent: `Dear ${enquiry.contactPerson},\n\nThank you for reaching out to V & N Business Services regarding POSH Compliance support for ${enquiry.organisationName}.\n\nYour enquiry has been assigned reference ticket: ${enquiry.ticketId}.\nOur senior compliance team will review your selected service requirements and contact you shortly.\n\nWarm regards,\nV & N Business Services\nOffice: 37 South Ganesh Nagar, Delhi\nPhone: +91 9716132723`,
+      htmlContent: `
 <div style="font-family:'Segoe UI', Arial, sans-serif; max-width:580px; margin:0 auto; padding:20px; border:1px solid #cbd5e1; border-radius:8px;">
   <div style="background-color:#0c2340; padding:16px 20px; border-radius:6px 6px 0 0;">
     <h2 style="color:#ffffff; margin:0; font-size:18px;">V &amp; N Business Services</h2>
@@ -761,31 +909,19 @@ ${escapeHtml(enquiry.message || "No additional notes provided.")}
     </p>
   </div>
 </div>`,
-        })
-        .catch((ackErr) => {
-          console.warn(
-            `[EmailService] Customer acknowledgement could not be dispatched for ${enquiry.ticketId}:`,
-            ackErr.message,
-          );
-        });
-    }
-
-    return {
-      success: true,
-      status: "SENT",
-      messageId: info.messageId,
-    };
-  } catch (err) {
-    console.error(
-      `[EmailService] Failed to send POSH Compliance email for Ticket ${enquiry.ticketId}:`,
-      err.message,
-    );
-    return {
-      success: false,
-      status: "FAILED",
-      error: err.message,
-    };
+    }).catch((ackErr) => {
+      console.warn(
+        `[EmailService] Customer acknowledgement could not be dispatched for ${enquiry.ticketId}:`,
+        ackErr.message,
+      );
+    });
   }
+
+  return {
+    success: true,
+    status: "SENT",
+    messageId: dispatchResult.messageId,
+  };
 }
 
 export default {

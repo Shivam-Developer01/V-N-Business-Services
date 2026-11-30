@@ -16,7 +16,7 @@ const router = express.Router();
  * Reports application and email service availability without exposing internal credentials.
  */
 router.get("/health", (req, res) => {
-  const isSmtpConfigured = env.isSmtpConfigured();
+  const isEmailConfigured = env.isEmailConfigured();
   const isPoshConfigured = env.isPoshEmailConfigured();
 
   res.status(200).json({
@@ -24,7 +24,8 @@ router.get("/health", (req, res) => {
     service: "V & N Business Services API",
     architecture: "Email-Only",
     emailService: {
-      isConfigured: isSmtpConfigured,
+      provider: "Brevo",
+      isConfigured: isEmailConfigured,
       isPoshConfigured,
     },
     timestamp: new Date().toISOString(),

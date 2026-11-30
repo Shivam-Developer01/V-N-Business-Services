@@ -200,7 +200,7 @@ export function PoshComplianceEnquiryForm({ initialSelectedService = '' }) {
           <button type="button" onClick={handleReset} className="btn btn-outline">
             Submit Another Enquiry
           </button>
-          <Link to="/services/posh-compliance" className="btn btn-primary">
+          <Link to="/services#posh-compliance" className="btn btn-primary">
             Back to POSH Compliance Scope &rarr;
           </Link>
         </div>
