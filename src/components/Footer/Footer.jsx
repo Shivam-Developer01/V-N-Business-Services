@@ -81,22 +81,22 @@ export function Footer() {
             <h4 className="footer-col-title">Service Divisions</h4>
             <ul className="footer-services-list">
               <li className="footer-service-item">
-                <Link to="/#construction-technical" className="footer-cat-link">
+                <Link to="/services#construction-technical" className="footer-cat-link">
                   A. Construction &amp; Technical
                 </Link>
               </li>
               <li className="footer-service-item">
-                <Link to="/#licensing-compliance" className="footer-cat-link">
+                <Link to="/services#licensing-compliance" className="footer-cat-link">
                   B. Licensing &amp; Statutory Compliance
                 </Link>
               </li>
               <li className="footer-service-item">
-                <Link to="/#hr-advisory" className="footer-cat-link">
+                <Link to="/services#hr-advisory" className="footer-cat-link">
                   C. HR, Business Advisory &amp; Manpower
                 </Link>
               </li>
               <li className="footer-service-item">
-                <Link to="/#posh-compliance" className="footer-cat-link">
+                <Link to="/services#posh-compliance" className="footer-cat-link">
                   D. POSH Compliance
                 </Link>
               </li>

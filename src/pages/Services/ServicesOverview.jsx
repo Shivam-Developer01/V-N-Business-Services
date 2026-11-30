@@ -1,11 +1,26 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { serviceCategories } from '../../config/servicesData';
 import { siteConfig } from '../../config/siteConfig';
 import { WhatsAppButton } from '../../components/WhatsAppButton/WhatsAppButton';
 import './Services.css';
 
 export function ServicesOverview() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.replace('#', '');
+      const timer = setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 80);
+      return () => clearTimeout(timer);
+    }
+  }, [hash]);
+
   return (
     <div className="services-page">
       {/* Banner */}
