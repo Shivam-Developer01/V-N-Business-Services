@@ -198,29 +198,41 @@ export function ServiceDetail() {
 
               {/* Action Banner */}
               {item && item.requiresDedicatedRoute ? (
-                <div className="service-enquiry-banner dedicated-route-banner" role="region" aria-label="Confidential Enquiry Route">
-                  <div className="enquiry-banner-text">
+                <div
+                  className="service-enquiry-banner dedicated-route-banner"
+                  role="region"
+                  aria-label="Confidential Enquiry Route"
+                >
+                  <div className="enquiry-banner-text dedicated-banner-left">
                     <span className="dedicated-badge-pill">Dedicated Advisory Workflow</span>
-                    <h3 className="enquiry-banner-heading">Discreet POSH Follow-up Available</h3>
-                    <p className="enquiry-banner-desc">
+                    <h2 className="dedicated-section-title">POSH Policy &amp; Complaint Support</h2>
+                    <h3 className="enquiry-banner-heading dedicated-subheading">
+                      <span className="status-indicator-dot" aria-hidden="true"></span>
+                      Discreet POSH Follow-up Available
+                    </h3>
+                    <p className="enquiry-banner-desc dedicated-desc">
                       Matters involving workplace sexual harassment policies and complaint support require confidential handling and are strictly separated from our generic enquiry system.
                     </p>
-                    <p className="dedicated-route-note">
-                      Please use our dedicated, discreet follow-up route to schedule a confidential discussion with an authorized senior advisor, without submitting sensitive allegation narratives or evidence on public forms.
-                    </p>
+                    <div className="dedicated-confidentiality-notice">
+                      <span className="notice-shield-icon" aria-hidden="true">🔒</span>
+                      <p className="dedicated-route-note">
+                        Please use our dedicated, discreet follow-up route to schedule a confidential discussion with an authorized senior advisor, without submitting sensitive allegation narratives or evidence on public forms.
+                      </p>
+                    </div>
                   </div>
-                  <div className="enquiry-banner-actions">
+                  <div className="enquiry-banner-actions dedicated-banner-actions">
                     <Link
                       to="/posh-support/enquiry"
-                      className="btn btn-secondary"
+                      className="btn btn-secondary btn-dedicated-action"
                       id="posh-dedicated-cta"
                     >
                       Request Discreet POSH Follow-up &rarr;
                     </Link>
                     <a
                       href={siteConfig.contact.phoneLink}
-                      className="btn btn-outline"
+                      className="btn btn-outline btn-dedicated-action"
                     >
+                      <span className="btn-phone-icon" aria-hidden="true">📞</span>
                       Direct Phone ({siteConfig.contact.phoneDisplay})
                     </a>
                   </div>

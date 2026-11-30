@@ -54,6 +54,14 @@ async function runAllTests() {
 
   // 2. Email Service Unconfigured Graceful Failures
   console.log('\n--- 2. BREVO UNCONFIGURED SAFE FAILURE TESTS ---');
+  const userKey = env.BREVO_API_KEY;
+  const userFrom = env.EMAIL_FROM_ADDRESS;
+  const userPosh = env.POSH_NOTIFICATION_EMAIL;
+
+  env.BREVO_API_KEY = '';
+  env.EMAIL_FROM_ADDRESS = '';
+  env.POSH_NOTIFICATION_EMAIL = '';
+
   await test('verifyTransport() returns configured: false when credentials are empty', async () => {
     const res = await verifyTransport();
     if (res.configured !== false) throw new Error(`Expected configured: false, got ${res.configured}`);
@@ -77,7 +85,7 @@ async function runAllTests() {
   await test('sendPoshNotification() fails safely with UNCONFIGURED when POSH mailbox missing', async () => {
     const res = await sendPoshNotification({
       referenceId: 'VN-POSH-20261201-TEST02',
-      assistanceType: 'Policy Guidance',
+      assistanceType: 'POSH policy and workplace compliance assistance',
       contactName: 'Confidential Client',
       preferredContactMethod: 'Telephone',
       phone: '9876543210',
@@ -104,6 +112,10 @@ async function runAllTests() {
     if (res.success !== false) throw new Error('Expected success: false');
     if (res.status !== 'FAILED') throw new Error(`Expected status 'FAILED', got '${res.status}'`);
   });
+
+  env.BREVO_API_KEY = userKey;
+  env.EMAIL_FROM_ADDRESS = userFrom;
+  env.POSH_NOTIFICATION_EMAIL = userPosh;
 
   // 3. API Endpoints via HTTP Server
   console.log('\n--- 3. EXPRESS API INTEGRATION TESTS ---');
