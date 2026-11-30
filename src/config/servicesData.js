@@ -306,6 +306,21 @@ export const serviceCategories = [
           'Periodic trade licence renewal management'
         ]
       },
+      {
+        id: 'annual-return-filing',
+        title: 'Annual Return Filing',
+        path: '/services/annual-return-filing',
+        isComingSoon: false,
+        summary: 'Mandatory annual returns compilation and filing support under statutory labour, factories, and municipal regulations.',
+        description: 'Structured procedural guidance for compiling, verifying, and submitting mandatory annual statutory compliance returns under applicable State labour laws, Factories Act, and municipal departments.',
+        covers: [
+          'Annual return data collation from attendance registers, wage sheets, and welfare records',
+          'Preparation of statutory annual returns under Factories and Shops & Establishments rules',
+          'Assistance with online department portal submissions across Delhi & NCR',
+          'Verification of statutory filing calendars and regulatory deadlines',
+          'Filing receipt management and inspection documentation archiving'
+        ]
+      },
     ],
   },
   {
@@ -460,24 +475,6 @@ export const serviceCategories = [
           'Guidance on establishing complaint submission protocols and confidentiality assurances',
           'Alignment with current statutory guidelines and employment regulations',
           'Periodic review and updates to existing company POSH documentation'
-        ]
-      },
-      {
-        id: 'posh-annual-return-filing',
-        title: 'Annual Return Filing',
-        shortTitle: 'Annual Return Filing',
-        path: '/services/posh-compliance/annual-return-filing',
-        enquiryPath: '/services/posh-compliance/enquiry?service=Annual%20Return%20Filing',
-        isComingSoon: false,
-        requiresDedicatedRoute: false,
-        summary: 'Preparation and submission guidance for annual POSH compliance reports to local authorities.',
-        description: 'Structured procedural support for compiling, formatting, and filing the mandatory Annual POSH Report with designated district officers and local government authorities.',
-        covers: [
-          'Collation of annual enquiry data, awareness initiatives, and committee activities',
-          'Preparation of standardized statutory Annual Return documentation',
-          'Verification of submission timelines and jurisdictional district officer filing requirements',
-          'Maintenance of official filing acknowledgements and documentation records',
-          'Coordination assistance for multi-location or branch establishment filings'
         ]
       },
       {

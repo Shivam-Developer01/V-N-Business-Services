@@ -16,7 +16,6 @@
 
 const VALID_POSH_SERVICES = [
   'POSH Policy Making',
-  'Annual Return Filing',
   'POSH Compliances',
   'Reply to Notices and Communication with the Department',
   'POSH Posters',

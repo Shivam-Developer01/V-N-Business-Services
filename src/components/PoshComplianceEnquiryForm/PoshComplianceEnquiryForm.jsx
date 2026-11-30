@@ -5,7 +5,6 @@ import './PoshComplianceEnquiryForm.css';
 
 const POSH_SERVICES_OPTIONS = [
   { id: 'policy', label: 'POSH Policy Making' },
-  { id: 'return', label: 'Annual Return Filing' },
   { id: 'compliance', label: 'POSH Compliances' },
   { id: 'notices', label: 'Reply to Notices and Communication with the Department' },
   { id: 'posters', label: 'POSH Posters' },

@@ -10,11 +10,14 @@ export function Layout() {
   // Scroll to top or hash anchor on route changes
   useEffect(() => {
     if (hash) {
-      const element = document.getElementById(hash.replace('#', ''));
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
+      const targetId = hash.replace('#', '');
+      const scrollTimer = setTimeout(() => {
+        const element = document.getElementById(targetId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 50);
+      return () => clearTimeout(scrollTimer);
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);

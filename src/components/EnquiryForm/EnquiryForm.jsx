@@ -115,6 +115,8 @@ export function EnquiryForm({ initialServiceId = '', onSubmitted }) {
       setLicenceType('Shops and Establishments Certificate');
     } else if (selectedServiceId === 'trade-licence') {
       setLicenceType('Municipal Trade Licence');
+    } else if (selectedServiceId === 'annual-return-filing') {
+      setLicenceType('Annual Statutory Return Filing');
     }
   }, [selectedServiceId]);
 

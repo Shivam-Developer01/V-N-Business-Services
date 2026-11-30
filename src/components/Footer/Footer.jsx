@@ -80,16 +80,26 @@ export function Footer() {
           <div className="footer-services-col">
             <h4 className="footer-col-title">Service Divisions</h4>
             <ul className="footer-services-list">
-              {serviceCategories.map((cat) => (
-                <li key={cat.id} className="footer-service-item">
-                  <Link to={cat.path} className="footer-cat-link">
-                    {cat.letter}. {cat.shortTitle}
-                  </Link>
-                  {cat.isComingSoon && (
-                    <span className="badge-coming-soon">Coming Soon</span>
-                  )}
-                </li>
-              ))}
+              <li className="footer-service-item">
+                <Link to="/#construction-technical" className="footer-cat-link">
+                  A. Construction &amp; Technical
+                </Link>
+              </li>
+              <li className="footer-service-item">
+                <Link to="/#licensing-compliance" className="footer-cat-link">
+                  B. Licensing &amp; Statutory Compliance
+                </Link>
+              </li>
+              <li className="footer-service-item">
+                <Link to="/#hr-advisory" className="footer-cat-link">
+                  C. HR, Business Advisory &amp; Manpower
+                </Link>
+              </li>
+              <li className="footer-service-item">
+                <Link to="/#posh-compliance" className="footer-cat-link">
+                  D. POSH Compliance
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

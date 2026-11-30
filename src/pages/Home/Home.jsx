@@ -80,7 +80,7 @@ export function Home() {
 
           <div className="home-divisions-grid">
             {/* Category A Card */}
-            <div className="home-division-card">
+            <div className="home-division-card" id="construction-technical">
               <div className="division-card-media">
                 <img
                   src={constructionMainImg}
@@ -120,7 +120,7 @@ export function Home() {
             </div>
 
             {/* Category B Card */}
-            <div className="home-division-card">
+            <div className="home-division-card" id="licensing-compliance">
               <div className="division-card-media">
                 <img
                   src={licensingMainImg}
@@ -176,6 +176,12 @@ export function Home() {
                         Trade Licence
                       </Link>
                     </li>
+                    <li className="preview-item">
+                      <span className="bullet-dot" aria-hidden="true">•</span>
+                      <Link to="/services/annual-return-filing" className="preview-item-link">
+                        Annual Return Filing
+                      </Link>
+                    </li>
                   </ul>
                 </div>
 
@@ -188,7 +194,7 @@ export function Home() {
             </div>
 
             {/* Category C Card */}
-            <div className="home-division-card">
+            <div className="home-division-card" id="hr-advisory">
               <div className="division-card-media">
                 <img
                   src={hrMainImg}
@@ -229,12 +235,12 @@ export function Home() {
 
             {/* Category D Card: POSH Compliance */}
             {catD && (
-              <div className="home-division-card">
-                <div className="division-card-media">
+              <div className="home-division-card" id="posh-card">
+                <div className="division-card-media division-card-media-posh">
                   <img
                     src={poshMainImg}
                     alt="POSH Compliance, policy formulation, and workplace safeguarding"
-                    className="division-card-img"
+                    className="division-card-img division-card-img-posh"
                     loading="lazy"
                   />
                 </div>
@@ -327,6 +333,59 @@ export function Home() {
                 </Link>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* D. Dedicated POSH Compliance Section */}
+      <section className="section home-posh-section" id="posh-compliance">
+        <div className="container">
+          <div className="posh-section-banner">
+            <div className="posh-banner-grid">
+              <div className="posh-banner-text">
+                <span className="section-eyebrow">Division D &bull; Statutory Governance</span>
+                <h2 className="section-title">POSH Compliance &amp; Workplace Safeguarding</h2>
+                <p className="section-description">
+                  Comprehensive assistance for commercial establishments, corporate offices, and institutions across Delhi &amp; NCR to establish mandatory Prevention of Sexual Harassment frameworks under the POSH Act, 2013.
+                </p>
+                <div className="posh-banner-actions">
+                  <Link to="/services/posh-compliance/enquiry" className="btn btn-secondary">
+                    Submit POSH Compliance Enquiry &rarr;
+                  </Link>
+                  <Link to="/services/posh-compliance" className="btn btn-outline">
+                    Explore Full Scope
+                  </Link>
+                </div>
+              </div>
+
+              <div className="posh-banner-media">
+                <div className="posh-media-frame">
+                  <img
+                    src={poshMainImg}
+                    alt="POSH Compliance, policy formulation, and workplace safeguarding"
+                    className="posh-media-img"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 5 Core POSH Offerings Grid */}
+          <div className="posh-offerings-home-grid">
+            {catD?.items?.map((item, idx) => (
+              <div key={item.id} className="posh-home-offering-card">
+                <div className="posh-offering-badge">0{idx + 1}</div>
+                <h3 className="posh-offering-title">{item.title}</h3>
+                <p className="posh-offering-summary">{item.summary}</p>
+                <Link
+                  to={`/services/posh-compliance/enquiry?service=${encodeURIComponent(item.title)}`}
+                  className="posh-offering-cta-link"
+                >
+                  Enquire for this service &rarr;
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
       </section>
