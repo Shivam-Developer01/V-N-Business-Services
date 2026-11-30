@@ -113,10 +113,10 @@
   color: var(--color-accent-gold);
 }
 
-/* 3-Column Layout */
+/* Services Columns Layout */
 .services-columns-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 0;
   overflow-y: auto;
   flex-grow: 1;

@@ -8,6 +8,7 @@ const About = lazy(() => import('./pages/About/About'));
 const ServicesOverview = lazy(() => import('./pages/Services/ServicesOverview'));
 const ServiceDetail = lazy(() => import('./pages/Services/ServiceDetail'));
 const Contact = lazy(() => import('./pages/Contact/Contact'));
+const PoshCompliancePage = lazy(() => import('./pages/Posh/PoshCompliancePage'));
 const PoshEnquiryPage = lazy(() => import('./pages/Posh/PoshEnquiryPage'));
 const NotFound = lazy(() => import('./pages/NotFound/NotFound'));
 
@@ -28,6 +29,8 @@ export function App() {
           <Route index element={<Home />} />
           <Route path="about" element={<Suspense fallback={<PageFallback />}><About /></Suspense>} />
           <Route path="services" element={<Suspense fallback={<PageFallback />}><ServicesOverview /></Suspense>} />
+          <Route path="services/posh-compliance" element={<Suspense fallback={<PageFallback />}><PoshCompliancePage /></Suspense>} />
+          <Route path="services/posh-compliance/:subId" element={<Suspense fallback={<PageFallback />}><ServiceDetail /></Suspense>} />
           <Route path="services/:serviceId" element={<Suspense fallback={<PageFallback />}><ServiceDetail /></Suspense>} />
           <Route path="services/municipal-licences/:subId" element={<Suspense fallback={<PageFallback />}><ServiceDetail /></Suspense>} />
           <Route path="services/pollution-control/:subId" element={<Suspense fallback={<PageFallback />}><ServiceDetail /></Suspense>} />

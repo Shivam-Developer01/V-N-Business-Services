@@ -12,9 +12,9 @@ export function ServicesOverview() {
       <section className="services-banner">
         <div className="container">
           <span className="section-eyebrow">Service Catalog</span>
-          <h1 className="services-main-title">Business, Construction, Licensing &amp; HR Catalogue</h1>
+          <h1 className="services-main-title">Business, Construction, Licensing &amp; POSH Catalogue</h1>
           <p className="services-main-desc">
-            Explore our multidisciplinary practices across construction, architectural planning, structural stability, statutory permissions, and HR &amp; advisory services across Delhi and the National Capital Region.
+            Explore our multidisciplinary practices across construction, architectural planning, structural stability, statutory permissions, corporate HR advisory, and dedicated POSH compliance across Delhi and the National Capital Region.
           </p>
         </div>
       </section>
@@ -132,9 +132,9 @@ export function ServicesOverview() {
           {/* Consultation Note */}
           <div className="services-footer-banner">
             <div>
-              <h3 className="footer-banner-heading">Need Assistance with Construction, Licences, or HR Services?</h3>
+              <h3 className="footer-banner-heading">Need Assistance with Construction, Licences, HR or POSH Compliance?</h3>
               <p className="footer-banner-sub">
-                Our office at {siteConfig.address.full} provides personalized advisory for engineering consultancy, statutory permissions (MCD, MCG, DPCC, HSPCB), and corporate HR workflows.
+                Our office at {siteConfig.address.full} provides personalized advisory for engineering consultancy, statutory permissions (MCD, MCG, DPCC, HSPCB), corporate HR workflows, and dedicated POSH compliance.
               </p>
               <div className="services-footer-contact-links">
                 <span>Phone: <a href={siteConfig.contact.phoneLink}>{siteConfig.contact.phoneDisplay}</a></span>

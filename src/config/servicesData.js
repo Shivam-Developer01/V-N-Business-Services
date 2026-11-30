@@ -433,6 +433,120 @@ export const serviceCategories = [
       },
     ],
   },
+  {
+    id: 'posh-compliance',
+    letter: 'D',
+    title: 'POSH Compliance',
+    shortTitle: 'POSH Compliance',
+    path: '/services/posh-compliance',
+    isComingSoon: false,
+    requiresDedicatedRoute: true,
+    description: 'Comprehensive Prevention of Sexual Harassment (POSH) compliance, documentation, committee constitution, policy formulation, training workshops, and annual reporting for commercial organisations.',
+    items: [
+      {
+        id: 'posh-policy-making',
+        title: 'POSH Policy Making',
+        shortTitle: 'Policy Making',
+        path: '/services/posh-compliance/policy-making',
+        isComingSoon: false,
+        requiresDedicatedRoute: true,
+        summary: 'Drafting and customising tailored workplace POSH policies aligned with statutory requirements.',
+        description: 'Assistance with formulating comprehensive workplace Prevention of Sexual Harassment policies tailored to your organizational structure, workforce demographics, and operational model.',
+        covers: [
+          'Formulation of formal workplace POSH policy documentation and definitions',
+          'Clear outline of employee rights, responsibilities, and procedural redressal frameworks',
+          'Guidance on establishing complaint submission protocols and confidentiality assurances',
+          'Alignment with current statutory guidelines and employment regulations',
+          'Periodic review and updates to existing company POSH documentation'
+        ]
+      },
+      {
+        id: 'posh-annual-return-filing',
+        title: 'Annual Return Filing',
+        shortTitle: 'Annual Return Filing',
+        path: '/services/posh-compliance/annual-return-filing',
+        isComingSoon: false,
+        requiresDedicatedRoute: true,
+        summary: 'Preparation and submission guidance for annual POSH compliance reports to local authorities.',
+        description: 'Structured procedural support for compiling, formatting, and filing the mandatory Annual POSH Report with designated district officers and local government authorities.',
+        covers: [
+          'Collation of annual enquiry data, awareness initiatives, and committee activities',
+          'Preparation of standardized statutory Annual Return documentation',
+          'Verification of submission timelines and jurisdictional district officer filing requirements',
+          'Maintenance of official filing acknowledgements and documentation records',
+          'Coordination assistance for multi-location or branch establishment filings'
+        ]
+      },
+      {
+        id: 'posh-compliance-audit',
+        title: 'POSH Compliance',
+        shortTitle: 'POSH Compliance',
+        path: '/services/posh-compliance/statutory-compliance',
+        isComingSoon: false,
+        requiresDedicatedRoute: true,
+        summary: 'End-to-end statutory compliance advisory, Internal Committee (IC) constitution, and mandate tracking.',
+        description: 'Comprehensive compliance guidance covering Internal Committee (IC) constitution, external member advisory, procedural compliance tracking, and governance support for employers.',
+        covers: [
+          'Procedural guidance on constituting the mandatory Internal Committee (IC)',
+          'Role definition and tenure planning for presiding officers and committee members',
+          'Documentation of committee constitution orders and internal records',
+          'Advisory on IC quorum rules, conciliation, and inquiry timelines',
+          'Ongoing compliance audits and documentation verification'
+        ]
+      },
+      {
+        id: 'posh-notice-replies',
+        title: 'Reply to Notices and Communication with the Department',
+        shortTitle: 'Reply to Notices & Dept Liaison',
+        path: '/services/posh-compliance/notice-replies',
+        isComingSoon: false,
+        requiresDedicatedRoute: true,
+        summary: 'Assistance in reviewing and responding to regulatory notices and department correspondence.',
+        description: 'Professional guidance in understanding, drafting structured responses to, and maintaining procedural records for notices or queries received from government departments or inspection authorities.',
+        covers: [
+          'Review of department notices, inspection queries, and statutory correspondence',
+          'Collation of supporting compliance registers, policy copies, and committee records',
+          'Drafting fact-based, professional written replies to regulatory authorities',
+          'Advisory on procedural timelines, hearings, and compliance representation',
+          'Systematic record-keeping of departmental communications and receipts'
+        ]
+      },
+      {
+        id: 'posh-posters',
+        title: 'POSH Posters',
+        shortTitle: 'POSH Posters',
+        path: '/services/posh-compliance/posters',
+        isComingSoon: false,
+        requiresDedicatedRoute: true,
+        summary: 'Design and guidance on mandatory statutory awareness notices and workplace display posters.',
+        description: 'Guidance on drafting and displaying statutory POSH awareness notices, committee details, and complaint procedures in prominent workplace locations as required by law.',
+        covers: [
+          'Design and formatting of statutory workplace notice boards and awareness posters',
+          'Display of current Internal Committee member contact details and email channels',
+          'Bilingual and multilingual formatting options for diverse workforce locations',
+          'Strategic placement advisory across office premises, reception areas, and factory floors',
+          'Digital notices format guidance for remote or hybrid team intranets'
+        ]
+      },
+      {
+        id: 'posh-training-guidance',
+        title: 'POSH Training and Guidance to Organisations',
+        shortTitle: 'Training & Guidance',
+        path: '/services/posh-compliance/training-guidance',
+        isComingSoon: false,
+        requiresDedicatedRoute: true,
+        summary: 'Workplace awareness sessions, manager orientations, and Internal Committee skill workshops.',
+        description: 'Structured training modules and orientation guidance designed to sensitize employees, guide managers, and equip Internal Committee members with procedural knowledge for fair handling.',
+        covers: [
+          'Employee awareness sessions on workplace rights, boundaries, and reporting channels',
+          'Specialized orientation for Internal Committee (IC) members on inquiry procedures',
+          'Managerial workshops on maintaining a respectful and compliant work environment',
+          'Guidance on conducting neutral, confidential, and unbiased inquiry processes',
+          'Provision of training documentation and attendance logs for statutory records'
+        ]
+      }
+    ],
+  },
 ];
 
 /**

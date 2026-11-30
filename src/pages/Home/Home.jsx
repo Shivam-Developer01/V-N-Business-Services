@@ -8,10 +8,11 @@ import constructionSuppImg from '../../assets/homepage/construction-supporting.j
 import licensingMainImg from '../../assets/homepage/licensing-main.jpg';
 import hrMainImg from '../../assets/homepage/hr-main.jpg';
 import hrSuppImg from '../../assets/homepage/hr-supporting.jpg';
+import poshMainImg from '../../assets/homepage/posh-compliance.jpeg';
 import './Home.css';
 
 export function Home() {
-  const [catA, catB, catC] = serviceCategories;
+  const [catA, catB, catC, catD] = serviceCategories;
 
   return (
     <div className="home-page">
@@ -73,7 +74,7 @@ export function Home() {
             <span className="section-eyebrow">Service Offerings</span>
             <h2 className="section-title">Consultancy &amp; Practice Areas</h2>
             <p className="section-description">
-              Our core consultancy covers technical construction guidance and statutory municipal compliances, with corporate HR advisory scheduled for future availability.
+              Our core consultancy covers technical construction guidance, statutory municipal compliances, corporate HR advisory, and dedicated POSH compliance support.
             </p>
           </div>
 
@@ -225,6 +226,48 @@ export function Home() {
                 </div>
               </div>
             </div>
+
+            {/* Category D Card: POSH Compliance */}
+            {catD && (
+              <div className="home-division-card">
+                <div className="division-card-media">
+                  <img
+                    src={poshMainImg}
+                    alt="POSH Compliance, policy formulation, and workplace safeguarding"
+                    className="division-card-img"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="division-card-body">
+                  <div className="division-card-header">
+                    <div className="division-letter-badge">{catD.letter}</div>
+                    <span className="division-active-badge">Active Service</span>
+                  </div>
+                  <h3 className="division-card-title">{catD.title}</h3>
+                  <p className="division-card-desc">{catD.description}</p>
+                  
+                  <div className="division-items-preview">
+                    <span className="preview-label">Core Compliance Areas:</span>
+                    <ul className="preview-list">
+                      {catD.items.map((item) => (
+                        <li key={item.id} className="preview-item">
+                          <span className="bullet-dot" aria-hidden="true">•</span>
+                          <Link to={item.path} className="preview-item-link">
+                            {item.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="division-card-footer">
+                    <Link to="/services/posh-compliance" className="btn btn-primary btn-sm">
+                      View POSH Compliance Services &rarr;
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
