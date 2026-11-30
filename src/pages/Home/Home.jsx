@@ -340,52 +340,60 @@ export function Home() {
       {/* D. Dedicated POSH Compliance Section */}
       <section className="section home-posh-section" id="posh-compliance">
         <div className="container">
-          <div className="posh-section-banner">
-            <div className="posh-banner-grid">
-              <div className="posh-banner-text">
-                <span className="section-eyebrow">Division D &bull; Statutory Governance</span>
-                <h2 className="section-title">POSH Compliance &amp; Workplace Safeguarding</h2>
-                <p className="section-description">
-                  Comprehensive assistance for commercial establishments, corporate offices, and institutions across Delhi &amp; NCR to establish mandatory Prevention of Sexual Harassment frameworks under the POSH Act, 2013.
+          <div className="section-header text-center">
+            <span className="section-eyebrow">D) POSH COMPLIANCE</span>
+            <h2 className="section-title">POSH Compliance &amp; Workplace Advisory</h2>
+            <p className="section-description mx-auto">
+              Supporting organisations with workplace POSH policies, statutory compliance, departmental communication, awareness materials and employee sensitisation.
+            </p>
+          </div>
+
+          <div className="posh-showcase-wrapper">
+            <div className="posh-showcase-card">
+              <div className="posh-showcase-media">
+                <img
+                  src={poshMainImg}
+                  alt="POSH Compliance, policy formulation, and workplace safeguarding"
+                  className="posh-showcase-img"
+                  loading="lazy"
+                />
+              </div>
+              <div className="posh-showcase-content">
+                <span className="posh-showcase-tag">D) POSH COMPLIANCE</span>
+                <h3 className="posh-showcase-title">Workplace POSH Compliance &amp; Organisational Support</h3>
+                <p className="posh-showcase-desc">
+                  Helping organisations strengthen their POSH compliance framework through policy development, compliance guidance, departmental communication, workplace posters and training programmes.
                 </p>
-                <div className="posh-banner-actions">
+
+                {/* The 5 POSH Offerings List */}
+                <div className="posh-showcase-services">
+                  <span className="posh-services-label">Included Compliance Offerings:</span>
+                  <ul className="posh-services-list">
+                    {catD?.items?.map((item) => (
+                      <li key={item.id} className="posh-service-item-row">
+                        <span className="bullet-dot" aria-hidden="true">•</span>
+                        <Link
+                          to={`/services/posh-compliance/enquiry?service=${encodeURIComponent(item.title)}`}
+                          className="posh-service-item-link"
+                        >
+                          <strong>{item.title}</strong>
+                          {item.summary && <span className="posh-service-item-desc"> — {item.summary}</span>}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="posh-showcase-actions">
                   <Link to="/services/posh-compliance/enquiry" className="btn btn-secondary">
-                    Submit POSH Compliance Enquiry &rarr;
+                    Enquire for POSH Compliance &rarr;
                   </Link>
                   <Link to="/services/posh-compliance" className="btn btn-outline">
-                    Explore Full Scope
+                    View Comprehensive Scope
                   </Link>
-                </div>
-              </div>
-
-              <div className="posh-banner-media">
-                <div className="posh-media-frame">
-                  <img
-                    src={poshMainImg}
-                    alt="POSH Compliance, policy formulation, and workplace safeguarding"
-                    className="posh-media-img"
-                    loading="lazy"
-                  />
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* 5 Core POSH Offerings Grid */}
-          <div className="posh-offerings-home-grid">
-            {catD?.items?.map((item, idx) => (
-              <div key={item.id} className="posh-home-offering-card">
-                <div className="posh-offering-badge">0{idx + 1}</div>
-                <h3 className="posh-offering-title">{item.title}</h3>
-                <p className="posh-offering-summary">{item.summary}</p>
-                <Link
-                  to={`/services/posh-compliance/enquiry?service=${encodeURIComponent(item.title)}`}
-                  className="posh-offering-cta-link"
-                >
-                  Enquire for this service &rarr;
-                </Link>
-              </div>
-            ))}
           </div>
         </div>
       </section>
