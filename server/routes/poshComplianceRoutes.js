@@ -17,6 +17,8 @@ const router = express.Router();
  * - Reply to Notices and Communication with the Department
  * - POSH Posters
  * - POSH Training and Guidance to Organisations
+ * - SHE BOX Registration
+ * - Other POSH-related Organisational Assistance
  *
  * Distinct from:
  * - /api/enquiries (General business enquiries)

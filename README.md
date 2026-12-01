@@ -13,9 +13,9 @@ V & N Business Services provides multi-disciplinary technical, licensing, and ma
 ### Core Service Divisions
 
 1. **A. Construction & Technical Consultancy**: Civil works advisory, building refurbishment, interior/exterior fit-outs, architectural space planning, and structural stability liaison.
-2. **B. Licensing & Statutory Compliance**: Municipal trade licences (MCD, MCG, MCF), Pollution Control Board consents (DPCC, HSPCB), Factory Act compliance, Labour Licences, Shops & Establishments registrations, and **Annual Return Filing**.
+2. **B. Licensing & Statutory Compliance**: Municipal trade licences (MCD, MCG, MCF), Pollution Control Board consents (DPCC, HSPCB), Factory Act compliance, Labour Licences, and Shops & Establishments registrations.
 3. **C. HR, Business Advisory & Manpower**: Payroll processing, executive recruitment, departmental audits, HR policies, manpower staffing, commercial agreement drafting, and **Confidential POSH Policy & Complaint Support**.
-4. **D. POSH Compliance**: Dedicated corporate compliance covering organizational POSH policy formulation, compliance maintenance, departmental notice responses, statutory posters, and employee training.
+4. **D. POSH Compliance**: Dedicated corporate compliance covering organizational POSH policy formulation, **Annual Return Filing**, compliance maintenance, departmental notice responses, statutory posters, employee training, and **SHE BOX Registration**.
 
 The platform is designed to educate prospective clients, present detailed service offerings, and capture validated business enquiries through dedicated, isolated processing channels.
 
@@ -123,12 +123,11 @@ The platform strictly maintains **three separate enquiry workflows**. They must 
    - No automated confirmation email is sent to the customer to prevent exposing the interaction on shared or monitored devices.
    - Detailed incident descriptions, allegations, evidence, and accused party names are blocked by `validatePoshRequest.js` (HTTP 400).
    - `GET /api/posh-enquiries` is explicitly blocked with `405 Method Not Allowed` to prevent record enumeration.
-2. **Annual Return Filing Assignment**:
-   - **Annual Return Filing** is officially categorized under **B) Licensing & Statutory Compliance** (`/services/annual-return-filing`).
-   - It is processed through the **general enquiry workflow** (`POST /api/enquiries`).
-   - The dedicated Service D POSH Compliance form must **not** include Annual Return Filing.
+2. **Annual Return Filing & SHE BOX Registration Assignment**:
+   - **Annual Return Filing** and **SHE BOX Registration** belong to **D) POSH Compliance**.
+   - Both use the dedicated `PoshComplianceEnquiryForm` and are processed via `POST /api/posh-compliance-enquiries` (not the general `EnquiryForm` used by Licensing).
 3. **Service D vs. Confidential Support**:
-   - Service D (`POST /api/posh-compliance-enquiries`) serves corporate clients requiring B2B compliance contracts (policy drafting, posters, training, reply to notices). It routes to the business desk.
+   - Service D (`POST /api/posh-compliance-enquiries`) serves corporate clients requiring B2B compliance contracts (policy drafting, annual return filing, posters, training, reply to notices, SHe-Box registration). It routes to the business desk.
    - Confidential POSH Support (`POST /api/posh-enquiries`) serves individuals or managers requesting discreet assistance.
 
 ---
@@ -389,9 +388,9 @@ Future developers contributing to this repository must observe the following con
 
 1. **Preserve Service Categorization**:
    - **Division A**: Construction & Technical Consultancy
-   - **Division B**: Licensing & Statutory Compliance (includes **Annual Return Filing**)
+   - **Division B**: Licensing & Statutory Compliance
    - **Division C**: HR, Business Advisory & Manpower
-   - **Division D**: POSH Compliance
+   - **Division D**: POSH Compliance (includes **Annual Return Filing** and **SHE BOX Registration**)
 2. **Keep the Three Workflows Separated**: Never merge the confidential POSH support workflow with the corporate POSH compliance workflow.
 3. **Strict Confidentiality for POSH**:
    - `POSH_NOTIFICATION_EMAIL` must never fall back to `BUSINESS_EMAIL`.

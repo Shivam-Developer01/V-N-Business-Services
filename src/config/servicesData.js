@@ -306,21 +306,6 @@ export const serviceCategories = [
           'Periodic trade licence renewal management'
         ]
       },
-      {
-        id: 'annual-return-filing',
-        title: 'Annual Return Filing',
-        path: '/services/annual-return-filing',
-        isComingSoon: false,
-        summary: 'Mandatory annual returns compilation and filing support under statutory labour, factories, and municipal regulations.',
-        description: 'Structured procedural guidance for compiling, verifying, and submitting mandatory annual statutory compliance returns under applicable State labour laws, Factories Act, and municipal departments.',
-        covers: [
-          'Annual return data collation from attendance registers, wage sheets, and welfare records',
-          'Preparation of statutory annual returns under Factories and Shops & Establishments rules',
-          'Assistance with online department portal submissions across Delhi & NCR',
-          'Verification of statutory filing calendars and regulatory deadlines',
-          'Filing receipt management and inspection documentation archiving'
-        ]
-      },
     ],
   },
   {
@@ -478,6 +463,24 @@ export const serviceCategories = [
         ]
       },
       {
+        id: 'posh-annual-return-filing',
+        title: 'Annual Return Filing',
+        shortTitle: 'Annual Return Filing',
+        path: '/services/posh-compliance/annual-return-filing',
+        enquiryPath: '/services/posh-compliance/enquiry?service=Annual%20Return%20Filing',
+        isComingSoon: false,
+        requiresDedicatedRoute: false,
+        summary: 'Preparation and filing assistance for mandatory annual POSH statutory returns with the District Officer.',
+        description: 'Structured guidance in compiling, reviewing, and filing annual POSH statutory returns under Section 21 and Section 22 of the POSH Act, including Internal Committee (IC) annual report summaries and employer disclosures.',
+        covers: [
+          'Compilation of annual Internal Committee (IC) report data and statutory disclosures',
+          'Preparation of annual POSH return documentation in accordance with statutory formats',
+          'Guidance on submission timelines and filing procedures with the District Officer',
+          'Assistance with employer Board/annual report POSH disclosure requirements',
+          'Systematic archiving of filing receipts and compliance records'
+        ]
+      },
+      {
         id: 'posh-compliance-audit',
         title: 'POSH Compliances',
         shortTitle: 'POSH Compliances',
@@ -547,6 +550,24 @@ export const serviceCategories = [
           'Managerial workshops on maintaining a respectful and compliant work environment',
           'Guidance on conducting neutral, confidential, and unbiased inquiry processes',
           'Provision of training documentation and attendance logs for statutory records'
+        ]
+      },
+      {
+        id: 'posh-she-box-registration',
+        title: 'SHE BOX Registration',
+        shortTitle: 'SHE BOX Registration',
+        path: '/services/posh-compliance/she-box-registration',
+        enquiryPath: '/services/posh-compliance/enquiry?service=SHE%20BOX%20Registration',
+        isComingSoon: false,
+        requiresDedicatedRoute: false,
+        summary: 'Assistance with organisational registration and onboarding on the Government of India\'s SHe-Box portal, including guidance on registration requirements and relevant organisational information.',
+        description: 'Assistance with organisational registration and onboarding on the Government of India\'s SHe-Box portal, including guidance on registration requirements and relevant organisational information.',
+        covers: [
+          'Guidance on organisational eligibility and onboarding requirements for the SHe-Box portal',
+          'Assistance with compiling Internal Committee (IC) and nodal officer details for portal entry',
+          'Step-by-step procedural support for completing organisational profile registration',
+          'Review of workplace and branch information prior to portal submission',
+          'Guidance on keeping Internal Committee details updated on the portal'
         ]
       }
     ],

@@ -16,12 +16,18 @@
 
 const VALID_POSH_SERVICES = [
   'POSH Policy Making',
+  'Annual Return Filing',
   'POSH Compliances',
   'Reply to Notices and Communication with the Department',
   'POSH Posters',
   'POSH Training and Guidance to Organisations',
-  'Other POSH-related organisational assistance'
+  'SHE BOX Registration',
+  'Other POSH-related Organisational Assistance'
 ];
+
+const VALID_POSH_SERVICE_MAP = new Map(
+  VALID_POSH_SERVICES.map(s => [s.toLowerCase(), s])
+);
 
 function sanitizeString(val) {
   if (typeof val !== 'string') return '';
@@ -103,10 +109,10 @@ export function validatePoshComplianceEnquiry(req, res, next) {
   if (!Array.isArray(services) || services.length === 0) {
     errors.push('Please select at least one POSH service.');
   } else {
-    // Validate that selections are recognized
+    // Validate that selections are recognized (case-insensitive match to canonical label)
     const sanitizedServices = services
-      .map(s => sanitizeString(s))
-      .filter(s => s && VALID_POSH_SERVICES.includes(s));
+      .map(s => VALID_POSH_SERVICE_MAP.get(sanitizeString(s).toLowerCase()))
+      .filter(Boolean);
 
     if (sanitizedServices.length === 0) {
       errors.push('Please select at least one valid POSH service option.');

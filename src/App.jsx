@@ -2,6 +2,8 @@ import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout/Layout';
 import { Home } from './pages/Home/Home';
+import './pages/Services/Services.css';
+import './components/PoshComplianceEnquiryForm/PoshComplianceEnquiryForm.css';
 
 // Route-level lazy loading for subpages
 const About = lazy(() => import('./pages/About/About'));

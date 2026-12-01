@@ -189,6 +189,21 @@ async function runAllTests() {
       }
     });
 
+    await test('POST /api/enquiries rejects annual-return-filing since it moved to POSH Compliance', async () => {
+      const res = await fetch(`${baseUrl}/enquiries`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: 'Ramesh Verma',
+          phone: '9876543210',
+          email: 'ramesh@example.com',
+          serviceId: 'annual-return-filing',
+          requirementDescription: 'Need annual return filing support.',
+        }),
+      });
+      if (res.status !== 400) throw new Error(`Expected 400, got ${res.status}`);
+    });
+
     await test('POST /api/posh-compliance-enquiries rejects empty payload with 400 Bad Request', async () => {
       const res = await fetch(`${baseUrl}/posh-compliance-enquiries`, {
         method: 'POST',
@@ -198,7 +213,7 @@ async function runAllTests() {
       if (res.status !== 400) throw new Error(`Expected 400, got ${res.status}`);
     });
 
-    await test('POST /api/posh-compliance-enquiries returns 503 when Brevo unconfigured', async () => {
+    await test('POST /api/posh-compliance-enquiries returns 503 when Brevo unconfigured (with Annual Return Filing & SHE BOX Registration)', async () => {
       const res = await fetch(`${baseUrl}/posh-compliance-enquiries`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -209,8 +224,8 @@ async function runAllTests() {
           email: 'suresh@nationaltech.in',
           phone: '9876543210',
           city: 'Delhi',
-          services: ['POSH Policy Making', 'POSH Posters'],
-          message: 'Looking for annual POSH compliance and posters.',
+          services: ['POSH Policy Making', 'Annual Return Filing', 'SHE BOX Registration'],
+          message: 'Looking for annual POSH return filing and SHe-Box onboarding.',
         }),
       });
       if (res.status !== 503) throw new Error(`Expected 503, got ${res.status}`);
@@ -362,6 +377,64 @@ async function runAllTests() {
       }
       if (interceptedRecipients.includes('vnbusinessservices@gmail.com')) {
         throw new Error('CRITICAL SECURITY VIOLATION: General business email included in POSH notification!');
+      }
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  await test('sendPoshComplianceNotification includes Annual Return Filing & SHE BOX Registration and dispatches customer ack', async () => {
+    const originalFetch = globalThis.fetch;
+    const dispatchedCalls = [];
+    try {
+      globalThis.fetch = async (url, options) => {
+        if (url.includes('api.brevo.com/v3/smtp/email')) {
+          const body = JSON.parse(options.body);
+          dispatchedCalls.push(body);
+          return {
+            ok: true,
+            status: 201,
+            json: async () => ({ messageId: `<brevo-posh-biz-${dispatchedCalls.length}>` }),
+          };
+        }
+        return { ok: false, status: 500, json: async () => ({}) };
+      };
+
+      const origKey = env.BREVO_API_KEY;
+      const origSender = env.EMAIL_FROM_ADDRESS;
+      env.BREVO_API_KEY = 'xkeysib-mocked-key';
+      env.EMAIL_FROM_ADDRESS = 'test-sender@vn.in';
+
+      const result = await sendPoshComplianceNotification({
+        ticketId: 'VN-POSH-BIZ-TEST-999',
+        organisationName: 'Acme Corp India',
+        contactPerson: 'Priya Nair',
+        designation: 'HR Head',
+        email: 'priya@acmecorp.in',
+        phone: '9876543210',
+        city: 'Delhi',
+        services: ['Annual Return Filing', 'SHE BOX Registration'],
+        message: 'Require annual return filing and SHe-Box registration.',
+        status: 'NEW',
+      });
+
+      // Allow fire-and-forget customer acknowledgement promise to settle
+      await new Promise((resolve) => setTimeout(resolve, 20));
+
+      env.BREVO_API_KEY = origKey;
+      env.EMAIL_FROM_ADDRESS = origSender;
+
+      if (!result.success) throw new Error(`Expected success, got error: ${result.error}`);
+      if (dispatchedCalls.length < 2) {
+        throw new Error(`Expected business notification + customer ack (2 calls), got ${dispatchedCalls.length}`);
+      }
+      const businessEmail = dispatchedCalls[0];
+      if (!businessEmail.htmlContent.includes('Annual Return Filing') || !businessEmail.htmlContent.includes('SHE BOX Registration')) {
+        throw new Error('Business notification email missing Annual Return Filing or SHE BOX Registration');
+      }
+      const customerAck = dispatchedCalls[1];
+      if (!customerAck.to.some((t) => t.email === 'priya@acmecorp.in')) {
+        throw new Error('Customer acknowledgement was not sent to priya@acmecorp.in');
       }
     } finally {
       globalThis.fetch = originalFetch;

@@ -133,13 +133,6 @@ export const TRUSTED_SERVICES = {
     categoryId: 'licensing-compliance',
     isActive: true,
   },
-  'annual-return-filing': {
-    id: 'annual-return-filing',
-    name: 'Annual Return Filing',
-    category: 'Licensing & Statutory Compliance',
-    categoryId: 'licensing-compliance',
-    isActive: true,
-  },
   'general': {
     id: 'general',
     name: 'General Business & Licensing Consultation',

@@ -176,12 +176,6 @@ export function Home() {
                         Trade Licence
                       </Link>
                     </li>
-                    <li className="preview-item">
-                      <span className="bullet-dot" aria-hidden="true">•</span>
-                      <Link to="/services/annual-return-filing" className="preview-item-link">
-                        Annual Return Filing
-                      </Link>
-                    </li>
                   </ul>
                 </div>
 
@@ -362,10 +356,10 @@ export function Home() {
                 <span className="posh-showcase-tag">D) POSH COMPLIANCE</span>
                 <h3 className="posh-showcase-title">Workplace POSH Compliance &amp; Organisational Support</h3>
                 <p className="posh-showcase-desc">
-                  Helping organisations strengthen their POSH compliance framework through policy development, compliance guidance, departmental communication, workplace posters and training programmes.
+                  Helping organisations strengthen their POSH compliance framework through policy development, annual return filing, compliance guidance, departmental communication, workplace posters, training programmes and SHe-Box registration.
                 </p>
 
-                {/* The 5 POSH Offerings List */}
+                {/* POSH Offerings List */}
                 <div className="posh-showcase-services">
                   <span className="posh-services-label">Included Compliance Offerings:</span>
                   <ul className="posh-services-list">

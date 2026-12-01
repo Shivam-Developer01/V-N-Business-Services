@@ -5,11 +5,13 @@ import './PoshComplianceEnquiryForm.css';
 
 const POSH_SERVICES_OPTIONS = [
   { id: 'policy', label: 'POSH Policy Making' },
+  { id: 'annual-return', label: 'Annual Return Filing' },
   { id: 'compliance', label: 'POSH Compliances' },
   { id: 'notices', label: 'Reply to Notices and Communication with the Department' },
   { id: 'posters', label: 'POSH Posters' },
   { id: 'training', label: 'POSH Training and Guidance to Organisations' },
-  { id: 'other', label: 'Other POSH-related organisational assistance' }
+  { id: 'she-box', label: 'SHE BOX Registration' },
+  { id: 'other', label: 'Other POSH-related Organisational Assistance' }
 ];
 
 export function PoshComplianceEnquiryForm({ initialSelectedService = '' }) {
@@ -232,7 +234,7 @@ export function PoshComplianceEnquiryForm({ initialSelectedService = '' }) {
         <span className="posh-biz-form-eyebrow">Division D &bull; Service Request</span>
         <h2 className="posh-biz-form-title">POSH Compliance Enquiry Form</h2>
         <p className="posh-biz-form-desc">
-          Complete this form to request assistance with workplace POSH policy drafting, Internal Committee (IC) constitution, statutory annual return filing, posters, or staff training for your organisation.
+          Complete this form to request assistance with workplace POSH policy drafting, Internal Committee (IC) constitution, annual return filing, departmental notices, posters, staff training, or SHe-Box registration for your organisation.
         </p>
       </div>
 
