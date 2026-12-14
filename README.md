@@ -218,7 +218,8 @@ Copy-Item .env.example .env
 | `POSH_NOTIFICATION_EMAIL` | Yes | `posh-desk@yourdomain.com` | Dedicated, access-restricted inbox for confidential POSH support. |
 | `RATE_LIMIT_MAX` | No | `60` | Max requests per 15-minute window for general endpoints. |
 | `POSH_RATE_LIMIT_MAX` | No | `30` | Max requests per 15-minute window for POSH endpoint. |
-| `VITE_WHATSAPP_NUMBER` | No | `919716132723` | Frontend public WhatsApp number (prefixed with country code). |
+| `VITE_CONTACT_NUMBER` | No | `919716132723` | Public contact telephone number (prefixed with country code, e.g. `919716132723` or `10`-digit local number) used by both frontend UI and backend messages/emails. Falls back to `VITE_WHATSAPP_NUMBER` if omitted (optional backend-only override: `CONTACT_NUMBER`). |
+| `VITE_WHATSAPP_NUMBER` | No | `919716132723` | Frontend public WhatsApp number (prefixed with country code). Falls back to `VITE_CONTACT_NUMBER` if omitted. |
 
 ### Safe Example Template (`.env`)
 
@@ -241,9 +242,10 @@ BREVO_API_KEY=xkeysib-your-brevo-api-key-here
 # Dedicated POSH Notification Mailbox (Must NOT fall back to BUSINESS_EMAIL)
 POSH_NOTIFICATION_EMAIL=confidential-posh@yourdomain.com
 
-# Optional Overrides
+# Optional Overrides & Public Contact Configuration
 RATE_LIMIT_MAX=60
 POSH_RATE_LIMIT_MAX=30
+VITE_CONTACT_NUMBER=919716132723
 VITE_WHATSAPP_NUMBER=919716132723
 ```
 
@@ -376,6 +378,7 @@ The application is architected for deployment on **Vercel**.
    - `EMAIL_FROM_ADDRESS`: Verified sender email in Brevo
    - `BREVO_API_KEY`: Production Brevo API key
    - `POSH_NOTIFICATION_EMAIL`: Designated confidential POSH recipient inbox
+   - `VITE_CONTACT_NUMBER`: Public contact telephone number (used by frontend and backend; optional `CONTACT_NUMBER` overrides backend only)
    - `VITE_WHATSAPP_NUMBER`: Public contact WhatsApp number
 3. Trigger a production build.
 4. Verify deployment health at `https://<your-app>.vercel.app/api/health`.

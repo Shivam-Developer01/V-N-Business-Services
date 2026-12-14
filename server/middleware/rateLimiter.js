@@ -1,4 +1,9 @@
 import rateLimit from "express-rate-limit";
+import { env } from "../config/env.js";
+
+const officeContactHint = env.CONTACT_PHONE_DISPLAY
+  ? `contact our Delhi office directly at ${env.CONTACT_PHONE_DISPLAY}.`
+  : "contact our Delhi office directly.";
 
 /**
  * Rate limiter for public enquiry submissions
@@ -15,8 +20,7 @@ export const enquiryRateLimiter = rateLimit({
   legacyHeaders: false,
   message: {
     success: false,
-    message:
-      "Too many enquiry submissions from this connection. Please try again after 15 minutes or contact our Delhi office directly at 9716132723.",
+    message: `Too many enquiry submissions from this connection. Please try again after 15 minutes or ${officeContactHint}`,
   },
 });
 

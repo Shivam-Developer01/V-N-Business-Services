@@ -86,11 +86,14 @@ app.use((err, req, res, next) => {
 
   // Generic Safe Server Error (Never expose stack traces or internal secrets)
   const statusCode = err.statusCode || 500;
+  const officeContactHint = env.CONTACT_PHONE_DISPLAY
+    ? `call our office at ${env.CONTACT_PHONE_DISPLAY}.`
+    : "contact our office directly.";
   res.status(statusCode).json({
     success: false,
     message:
       statusCode === 500
-        ? "A server error occurred while processing your enquiry. Please try again or call our office at 9716132723."
+        ? `A server error occurred while processing your enquiry. Please try again or ${officeContactHint}`
         : err.message,
   });
 });

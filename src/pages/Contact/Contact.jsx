@@ -53,9 +53,13 @@ export function Contact() {
                   Speak directly with our consultancy team for immediate questions:
                 </p>
                 <div className="channel-action-row">
-                  <a href={siteConfig.contact.phoneLink} className="channel-phone-btn">
-                    📞 {siteConfig.contact.phoneDisplay}
-                  </a>
+                  {siteConfig.contact.isConfigured() ? (
+                    <a href={siteConfig.contact.phoneLink} className="channel-phone-btn">
+                      📞 {siteConfig.contact.phoneDisplay}
+                    </a>
+                  ) : (
+                    <span className="channel-hint">Telephone contact is currently being updated.</span>
+                  )}
                 </div>
                 <span className="channel-hint">Available for commercial &amp; licensing enquiries</span>
               </div>
@@ -86,7 +90,9 @@ export function Contact() {
                   <WhatsAppButton />
                 </div>
                 <span className="channel-hint">
-                  Opens WhatsApp with prefilled message '{siteConfig.whatsapp.defaultMessage}' to {siteConfig.whatsapp.displayNumber}
+                  {siteConfig.whatsapp.isConfigured()
+                    ? `Opens WhatsApp with prefilled message '${siteConfig.whatsapp.defaultMessage}' to ${siteConfig.whatsapp.displayNumber}`
+                    : 'WhatsApp contact channel is currently being configured'}
                 </span>
               </div>
             </div>

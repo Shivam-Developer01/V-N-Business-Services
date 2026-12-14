@@ -29,15 +29,17 @@ export function Header() {
 
         {/* Header Right Actions (Phone + WhatsApp + Mobile Menu Toggle) */}
         <div className="header-actions">
-          <a
-            href={siteConfig.contact.phoneLink}
-            className="header-phone-link"
-            aria-label={`Call office at ${siteConfig.contact.phoneDisplay}`}
-            title="Call office"
-          >
-            <span className="phone-icon" aria-hidden="true">📞</span>
-            <span className="phone-text">{siteConfig.contact.phoneDisplay}</span>
-          </a>
+          {siteConfig.contact.isConfigured() && (
+            <a
+              href={siteConfig.contact.phoneLink}
+              className="header-phone-link"
+              aria-label={`Call office at ${siteConfig.contact.phoneDisplay}`}
+              title="Call office"
+            >
+              <span className="phone-icon" aria-hidden="true">📞</span>
+              <span className="phone-text">{siteConfig.contact.phoneDisplay}</span>
+            </a>
+          )}
 
           <div className="header-whatsapp-wrap">
             <WhatsAppButton />

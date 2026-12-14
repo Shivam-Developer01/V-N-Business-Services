@@ -84,10 +84,13 @@ router.post(
           status: notificationResult.status,
         });
 
+        const contactHint = env.CONTACT_PHONE_DISPLAY
+          ? `contact our Delhi office directly at ${env.CONTACT_PHONE_DISPLAY}.`
+          : "contact our Delhi office directly.";
+
         return res.status(503).json({
           success: false,
-          message:
-            "Unable to deliver your enquiry notification at this moment. Please try again shortly or contact our Delhi office directly at 9716132723.",
+          message: `Unable to deliver your enquiry notification at this moment. Please try again shortly or ${contactHint}`,
         });
       }
 

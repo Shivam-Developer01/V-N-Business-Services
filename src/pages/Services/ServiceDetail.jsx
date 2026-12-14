@@ -181,12 +181,14 @@ export function ServiceDetail() {
                   <li>
                     <strong>Consultancy Office:</strong> {siteConfig.address.full}
                   </li>
-                  <li>
-                    <strong>Telephone:</strong>{' '}
-                    <a href={siteConfig.contact.phoneLink} className="meta-link">
-                      {siteConfig.contact.phoneDisplay}
-                    </a>
-                  </li>
+                  {siteConfig.contact.isConfigured() && (
+                    <li>
+                      <strong>Telephone:</strong>{' '}
+                      <a href={siteConfig.contact.phoneLink} className="meta-link">
+                        {siteConfig.contact.phoneDisplay}
+                      </a>
+                    </li>
+                  )}
                   <li>
                     <strong>Direct Email:</strong>{' '}
                     <a href={siteConfig.contact.emailLink} className="meta-link">
@@ -228,13 +230,15 @@ export function ServiceDetail() {
                     >
                       Request Discreet POSH Follow-up &rarr;
                     </Link>
-                    <a
-                      href={siteConfig.contact.phoneLink}
-                      className="btn btn-outline btn-dedicated-action"
-                    >
-                      <span className="btn-phone-icon" aria-hidden="true">📞</span>
-                      Direct Phone ({siteConfig.contact.phoneDisplay})
-                    </a>
+                    {siteConfig.contact.isConfigured() && (
+                      <a
+                        href={siteConfig.contact.phoneLink}
+                        className="btn btn-outline btn-dedicated-action"
+                      >
+                        <span className="btn-phone-icon" aria-hidden="true">📞</span>
+                        Direct Phone ({siteConfig.contact.phoneDisplay})
+                      </a>
+                    )}
                   </div>
                 </div>
               ) : (

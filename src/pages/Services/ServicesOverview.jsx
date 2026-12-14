@@ -152,7 +152,9 @@ export function ServicesOverview() {
                 Our office at {siteConfig.address.full} provides personalized advisory for engineering consultancy, statutory permissions (MCD, MCG, DPCC, HSPCB), corporate HR workflows, and dedicated POSH compliance.
               </p>
               <div className="services-footer-contact-links">
-                <span>Phone: <a href={siteConfig.contact.phoneLink}>{siteConfig.contact.phoneDisplay}</a></span>
+                {siteConfig.contact.isConfigured() && (
+                  <span>Phone: <a href={siteConfig.contact.phoneLink}>{siteConfig.contact.phoneDisplay}</a></span>
+                )}
                 <span>Email: <a href={siteConfig.contact.emailLink}>{siteConfig.contact.email}</a></span>
               </div>
             </div>

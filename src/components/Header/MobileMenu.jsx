@@ -222,9 +222,11 @@ export function MobileMenu({ isOpen, onClose }) {
             <strong>Office Address:</strong>
             <p>{siteConfig.address.full}</p>
             <div style={{ marginTop: '6px', display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '0.75rem' }}>
-              <a href={siteConfig.contact.phoneLink} style={{ color: 'var(--color-primary-navy)', fontWeight: 600, textDecoration: 'underline' }}>
-                📞 {siteConfig.contact.phoneDisplay}
-              </a>
+              {siteConfig.contact.isConfigured() && (
+                <a href={siteConfig.contact.phoneLink} style={{ color: 'var(--color-primary-navy)', fontWeight: 600, textDecoration: 'underline' }}>
+                  📞 {siteConfig.contact.phoneDisplay}
+                </a>
+              )}
               <a href={siteConfig.contact.emailLink} style={{ color: 'var(--color-primary-navy)', textDecoration: 'underline' }}>
                 ✉️ {siteConfig.contact.email}
               </a>

@@ -2,8 +2,7 @@
 // Tests transporter.verify() and sends ONE test verification email without exposing credentials.
 
 import nodemailer from "nodemailer";
-import dotenv from "dotenv";
-dotenv.config();
+import { env } from "../server/config/env.js";
 
 async function verifySmtpDirect() {
   console.log("[SMTP Verification] Starting verification...");
@@ -85,7 +84,7 @@ This message confirms that Nodemailer SMTP transport was successfully validated.
     <p><strong>Timestamp:</strong> ${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} (IST)</p>
     <p><strong>Status:</strong> <span style="color:#16a34a; font-weight:bold;">Transport Verified &amp; Accepted</span></p>
     <p style="font-size:12px; color:#64748b; margin-top:20px; border-top:1px solid #e2e8f0; padding-top:12px;">
-      Office Address: 37 South Ganesh Nagar, Delhi &bull; Phone: +91 9716132723
+      Office Address: 37 South Ganesh Nagar, Delhi${env.CONTACT_PHONE_DISPLAY ? ` &bull; Phone: ${env.CONTACT_PHONE_DISPLAY}` : ""}
     </p>
   </div>
 </div>`,

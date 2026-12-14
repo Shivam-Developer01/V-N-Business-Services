@@ -1,6 +1,32 @@
 const puppeteer = require("puppeteer-core");
 const fs = require("fs");
 const path = require("path");
+require("dotenv").config();
+
+function normalizeDigits(rawValue) {
+  let digits = String(rawValue || "").replace(/[^0-9]/g, "");
+  if (digits.length === 11 && digits.startsWith("0")) {
+    digits = digits.slice(1);
+  }
+  if (digits.length === 10) {
+    return `91${digits}`;
+  }
+  return digits;
+}
+
+const EXPECTED_CONTACT_DIGITS = normalizeDigits(
+  process.env.VITE_CONTACT_NUMBER || process.env.VITE_WHATSAPP_NUMBER || "",
+);
+const EXPECTED_WHATSAPP_DIGITS = normalizeDigits(
+  process.env.VITE_WHATSAPP_NUMBER || process.env.VITE_CONTACT_NUMBER || "",
+);
+const EXPECTED_PHONE_HREF = `tel:+${EXPECTED_CONTACT_DIGITS}`;
+const EXPECTED_PHONE_DISPLAY =
+  EXPECTED_CONTACT_DIGITS.length === 12 &&
+  EXPECTED_CONTACT_DIGITS.startsWith("91")
+    ? `+91 ${EXPECTED_CONTACT_DIGITS.slice(2)}`
+    : `+${EXPECTED_CONTACT_DIGITS}`;
+const EXPECTED_WHATSAPP_HREF = `https://wa.me/${EXPECTED_WHATSAPP_DIGITS}?text=Hi`;
 
 const EDGE_PATH =
   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
@@ -89,8 +115,8 @@ async function runVisualAndFunctionalQA() {
     );
     console.log(`[QA] Header WhatsApp href: ${headerWhatsAppHref}`);
     console.assert(
-      headerWhatsAppHref === "https://wa.me/919716132723?text=Hi",
-      "Header WhatsApp href must match exact prefilled URL",
+      headerWhatsAppHref === EXPECTED_WHATSAPP_HREF,
+      `Header WhatsApp href must match ${EXPECTED_WHATSAPP_HREF}`,
     );
 
     const headerPhone = await page.$(".header-phone-link");
@@ -107,11 +133,11 @@ async function runVisualAndFunctionalQA() {
       `[QA] Header Phone href: ${headerPhoneHref}, Text: ${headerPhoneText}`,
     );
     console.assert(
-      headerPhoneHref === "tel:+919716132723",
-      "Header phone href must be tel:+919716132723",
+      headerPhoneHref === EXPECTED_PHONE_HREF,
+      `Header phone href must be ${EXPECTED_PHONE_HREF}`,
     );
     console.assert(
-      headerPhoneText.includes("+91 9716132723"),
+      headerPhoneText.includes(EXPECTED_PHONE_DISPLAY),
       "Header phone text must display formatted number",
     );
     console.log("✅ Header contact links verified");
@@ -149,15 +175,15 @@ async function runVisualAndFunctionalQA() {
       "Footer address must contain 37 South Ganesh Nagar, Delhi",
     );
     console.assert(
-      footerPhoneHref === "tel:+919716132723",
-      "Footer phone href must match tel:+919716132723",
+      footerPhoneHref === EXPECTED_PHONE_HREF,
+      `Footer phone href must match ${EXPECTED_PHONE_HREF}`,
     );
     console.assert(
       footerEmailHref === "mailto:vnbusinessservices@gmail.com",
       "Footer email href must match mailto:vnbusinessservices@gmail.com",
     );
     console.assert(
-      footerWhatsAppHref === "https://wa.me/919716132723?text=Hi",
+      footerWhatsAppHref === EXPECTED_WHATSAPP_HREF,
       "Footer WhatsApp href must match prefilled URL",
     );
     console.log("✅ Footer contact details verified");
@@ -501,15 +527,15 @@ async function runVisualAndFunctionalQA() {
       "Address must contain 37 South Ganesh Nagar, Delhi",
     );
     console.assert(
-      contactPhoneHref === "tel:+919716132723",
-      "Contact phone link must be tel:+919716132723",
+      contactPhoneHref === EXPECTED_PHONE_HREF,
+      `Contact phone link must be ${EXPECTED_PHONE_HREF}`,
     );
     console.assert(
       contactEmailHref === "mailto:vnbusinessservices@gmail.com",
       "Contact email link must be mailto:vnbusinessservices@gmail.com",
     );
     console.assert(
-      contactWhatsAppHref === "https://wa.me/919716132723?text=Hi",
+      contactWhatsAppHref === EXPECTED_WHATSAPP_HREF,
       "Contact WhatsApp link must match prefilled URL",
     );
     console.assert(
@@ -923,12 +949,12 @@ async function runVisualAndFunctionalQA() {
     console.log(`[QA] Mobile Drawer Address: "${mobileDrawerAddress}"`);
 
     console.assert(
-      mobileWhatsAppHref === "https://wa.me/919716132723?text=Hi",
+      mobileWhatsAppHref === EXPECTED_WHATSAPP_HREF,
       "Mobile drawer WhatsApp must have prefilled URL",
     );
     console.assert(
-      mobileDrawerPhoneHref === "tel:+919716132723",
-      "Mobile drawer phone must be tel:+919716132723",
+      mobileDrawerPhoneHref === EXPECTED_PHONE_HREF,
+      `Mobile drawer phone must be ${EXPECTED_PHONE_HREF}`,
     );
     console.assert(
       mobileDrawerEmailHref === "mailto:vnbusinessservices@gmail.com",

@@ -415,7 +415,7 @@ ${escapeHtml(enquiry.requirementDescription)}
       <!-- Footer Info -->
       <div style="border-top:1px solid #e2e8f0; padding-top:16px; font-size:12px; color:#64748b; line-height:1.5;">
         <p style="margin:0;">Received on: <strong>${escapeHtml(formattedDate)}</strong> &bull; Initial Status: <strong>${escapeHtml(enquiry.status)}</strong></p>
-        <p style="margin:4px 0 0;">Office Address: 37 South Ganesh Nagar, Delhi &bull; Phone: +91 9716132723</p>
+        <p style="margin:4px 0 0;">Office Address: 37 South Ganesh Nagar, Delhi${env.CONTACT_PHONE_DISPLAY ? ` &bull; Phone: ${escapeHtml(env.CONTACT_PHONE_DISPLAY)}` : ""}</p>
       </div>
 
     </div>
@@ -454,7 +454,7 @@ ${escapeHtml(enquiry.requirementDescription)}
     sendBrevoTransactionalEmail({
       to: [{ email: enquiry.email, name: enquiry.fullName }],
       subject: `Enquiry Acknowledgement: ${enquiry.ticketId} — V & N Business Services`,
-      textContent: `Dear ${enquiry.fullName},\n\nThank you for reaching out to V & N Business Services regarding ${enquiry.serviceName}.\n\nYour enquiry has been registered under ticket reference: ${enquiry.ticketId}.\nOur technical and advisory team will review your requirements and get in touch with you shortly.\n\nWarm regards,\nV & N Business Services\nOffice: 37 South Ganesh Nagar, Delhi\nPhone: +91 9716132723`,
+      textContent: `Dear ${enquiry.fullName},\n\nThank you for reaching out to V & N Business Services regarding ${enquiry.serviceName}.\n\nYour enquiry has been registered under ticket reference: ${enquiry.ticketId}.\nOur technical and advisory team will review your requirements and get in touch with you shortly.\n\nWarm regards,\nV & N Business Services\nOffice: 37 South Ganesh Nagar, Delhi${env.CONTACT_PHONE_DISPLAY ? `\nPhone: ${env.CONTACT_PHONE_DISPLAY}` : ""}`,
       htmlContent: `
 <div style="font-family:'Segoe UI', Arial, sans-serif; max-width:580px; margin:0 auto; padding:20px; border:1px solid #cbd5e1; border-radius:8px;">
   <div style="background-color:#0c2340; padding:16px 20px; border-radius:6px 6px 0 0;">
@@ -470,7 +470,7 @@ ${escapeHtml(enquiry.requirementDescription)}
     </div>
     <p>Our consulting team will review your details and contact you via your preferred communication method.</p>
     <p style="margin-top:24px; font-size:12px; color:#64748b; border-top:1px solid #e2e8f0; padding-top:12px;">
-      V &amp; N Business Services &bull; 37 South Ganesh Nagar, Delhi &bull; Tel: +91 9716132723
+      V &amp; N Business Services &bull; 37 South Ganesh Nagar, Delhi${env.CONTACT_PHONE_DISPLAY ? ` &bull; Tel: ${escapeHtml(env.CONTACT_PHONE_DISPLAY)}` : ""}
     </p>
   </div>
 </div>`,
@@ -760,7 +760,7 @@ ${enquiry.message || "None provided"}
 
 =============================================================
 This notification was generated from the V & N Business Services POSH Compliance dedicated portal.
-Delhi Office: 37 South Ganesh Nagar, Delhi | Phone: +91 9716132723
+Delhi Office: 37 South Ganesh Nagar, Delhi${env.CONTACT_PHONE_DISPLAY ? ` | Phone: ${env.CONTACT_PHONE_DISPLAY}` : ""}
 `.trim();
 
   // HTML Email Body
@@ -850,7 +850,7 @@ ${escapeHtml(enquiry.message || "No additional notes provided.")}
       <!-- Footer Info -->
       <div style="border-top:1px solid #e2e8f0; padding-top:16px; font-size:12px; color:#64748b; line-height:1.5;">
         <p style="margin:0;">Received on: <strong>${escapeHtml(formattedDate)}</strong> &bull; Initial Status: <strong>${escapeHtml(enquiry.status)}</strong></p>
-        <p style="margin:4px 0 0;">V &amp; N Business Services &bull; 37 South Ganesh Nagar, Delhi &bull; Phone: +91 9716132723</p>
+        <p style="margin:4px 0 0;">V &amp; N Business Services &bull; 37 South Ganesh Nagar, Delhi${env.CONTACT_PHONE_DISPLAY ? ` &bull; Phone: ${escapeHtml(env.CONTACT_PHONE_DISPLAY)}` : ""}</p>
       </div>
 
     </div>
@@ -889,7 +889,7 @@ ${escapeHtml(enquiry.message || "No additional notes provided.")}
     sendBrevoTransactionalEmail({
       to: [{ email: enquiry.email, name: enquiry.contactPerson }],
       subject: `Enquiry Received: ${enquiry.ticketId} — POSH Compliance Services`,
-      textContent: `Dear ${enquiry.contactPerson},\n\nThank you for reaching out to V & N Business Services regarding POSH Compliance support for ${enquiry.organisationName}.\n\nYour enquiry has been assigned reference ticket: ${enquiry.ticketId}.\nOur senior compliance team will review your selected service requirements and contact you shortly.\n\nWarm regards,\nV & N Business Services\nOffice: 37 South Ganesh Nagar, Delhi\nPhone: +91 9716132723`,
+      textContent: `Dear ${enquiry.contactPerson},\n\nThank you for reaching out to V & N Business Services regarding POSH Compliance support for ${enquiry.organisationName}.\n\nYour enquiry has been assigned reference ticket: ${enquiry.ticketId}.\nOur senior compliance team will review your selected service requirements and contact you shortly.\n\nWarm regards,\nV & N Business Services\nOffice: 37 South Ganesh Nagar, Delhi${env.CONTACT_PHONE_DISPLAY ? `\nPhone: ${env.CONTACT_PHONE_DISPLAY}` : ""}`,
       htmlContent: `
 <div style="font-family:'Segoe UI', Arial, sans-serif; max-width:580px; margin:0 auto; padding:20px; border:1px solid #cbd5e1; border-radius:8px;">
   <div style="background-color:#0c2340; padding:16px 20px; border-radius:6px 6px 0 0;">
@@ -905,7 +905,7 @@ ${escapeHtml(enquiry.message || "No additional notes provided.")}
     </div>
     <p>Our senior compliance advisors will examine your requirements and connect with you via email or phone.</p>
     <p style="margin-top:24px; font-size:12px; color:#64748b; border-top:1px solid #e2e8f0; padding-top:12px;">
-      V &amp; N Business Services &bull; 37 South Ganesh Nagar, Delhi &bull; Tel: +91 9716132723
+      V &amp; N Business Services &bull; 37 South Ganesh Nagar, Delhi${env.CONTACT_PHONE_DISPLAY ? ` &bull; Tel: ${escapeHtml(env.CONTACT_PHONE_DISPLAY)}` : ""}
     </p>
   </div>
 </div>`,

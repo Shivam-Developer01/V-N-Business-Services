@@ -41,12 +41,14 @@ export function Home() {
                 <span className="contact-strip-icon" aria-hidden="true">📍</span>
                 <span>Office Address: <strong>{siteConfig.address.full}</strong></span>
               </div>
-              <div className="hero-contact-item">
-                <span className="contact-strip-icon" aria-hidden="true">📞</span>
-                <a href={siteConfig.contact.phoneLink} className="hero-phone-link">
-                  {siteConfig.contact.phoneDisplay}
-                </a>
-              </div>
+              {siteConfig.contact.isConfigured() && (
+                <div className="hero-contact-item">
+                  <span className="contact-strip-icon" aria-hidden="true">📞</span>
+                  <a href={siteConfig.contact.phoneLink} className="hero-phone-link">
+                    {siteConfig.contact.phoneDisplay}
+                  </a>
+                </div>
+              )}
             </div>
           </div>
 
@@ -490,12 +492,14 @@ export function Home() {
                   <span className="contact-item-label">Office Address:</span>
                   <span className="contact-item-value">{siteConfig.address.full}</span>
                 </div>
-                <div className="contact-banner-item">
-                  <span className="contact-item-label">Telephone:</span>
-                  <a href={siteConfig.contact.phoneLink} className="contact-item-link">
-                    {siteConfig.contact.phoneDisplay}
-                  </a>
-                </div>
+                {siteConfig.contact.isConfigured() && (
+                  <div className="contact-banner-item">
+                    <span className="contact-item-label">Telephone:</span>
+                    <a href={siteConfig.contact.phoneLink} className="contact-item-link">
+                      {siteConfig.contact.phoneDisplay}
+                    </a>
+                  </div>
+                )}
                 <div className="contact-banner-item">
                   <span className="contact-item-label">Email:</span>
                   <a href={siteConfig.contact.emailLink} className="contact-item-link">

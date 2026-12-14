@@ -421,12 +421,14 @@ export function PoshComplianceEnquiryForm({ initialSelectedService = '' }) {
           {isSubmitting ? 'Submitting Enquiry...' : 'Submit POSH Compliance Enquiry →'}
         </button>
 
-        <div className="posh-biz-direct-contact">
-          <span>Or consult our office desk directly:</span>
-          <a href={siteConfig.contact.phoneLink} className="direct-phone-link">
-            📞 {siteConfig.contact.phoneDisplay}
-          </a>
-        </div>
+        {siteConfig.contact.isConfigured() && (
+          <div className="posh-biz-direct-contact">
+            <span>Or consult our office desk directly:</span>
+            <a href={siteConfig.contact.phoneLink} className="direct-phone-link">
+              📞 {siteConfig.contact.phoneDisplay}
+            </a>
+          </div>
+        )}
       </div>
     </form>
   );

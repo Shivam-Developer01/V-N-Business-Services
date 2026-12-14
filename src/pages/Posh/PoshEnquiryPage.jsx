@@ -45,7 +45,12 @@ export function PoshEnquiryPage() {
 
           {/* Discreet Advisory Disclaimer */}
           <div style={{ marginTop: '2rem', padding: '1rem', backgroundColor: '#ffffff', borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '0.8125rem', color: '#64748b', lineHeight: 1.6 }}>
-            <strong>Operational Advisory Safeguard:</strong> This channel is managed directly by authorized senior advisors at V &amp; N Business Services ({siteConfig.address.full}). We provide procedural guidance on POSH compliance, Internal Committee constitution, and workplace policy frameworks. For immediate telephone assistance, you may reach our office desk directly at <a href={siteConfig.contact.phoneLink} style={{ color: '#0c2340', fontWeight: 600 }}>{siteConfig.contact.phoneDisplay}</a>.
+            <strong>Operational Advisory Safeguard:</strong> This channel is managed directly by authorized senior advisors at V &amp; N Business Services ({siteConfig.address.full}). We provide procedural guidance on POSH compliance, Internal Committee constitution, and workplace policy frameworks.
+            {siteConfig.contact.isConfigured() && (
+              <>
+                {' '}For immediate telephone assistance, you may reach our office desk directly at <a href={siteConfig.contact.phoneLink} style={{ color: '#0c2340', fontWeight: 600 }}>{siteConfig.contact.phoneDisplay}</a>.
+              </>
+            )}
           </div>
         </div>
       </section>

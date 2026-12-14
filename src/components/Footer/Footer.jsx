@@ -27,13 +27,15 @@ export function Footer() {
                 {siteConfig.address.full}
               </address>
               <div className="footer-contact-details">
-                <div className="footer-contact-row">
-                  <span className="f-icon" aria-hidden="true">📞</span>
-                  <span>Phone: </span>
-                  <a href={siteConfig.contact.phoneLink} className="footer-contact-link">
-                    {siteConfig.contact.phoneDisplay}
-                  </a>
-                </div>
+                {siteConfig.contact.isConfigured() && (
+                  <div className="footer-contact-row">
+                    <span className="f-icon" aria-hidden="true">📞</span>
+                    <span>Phone: </span>
+                    <a href={siteConfig.contact.phoneLink} className="footer-contact-link">
+                      {siteConfig.contact.phoneDisplay}
+                    </a>
+                  </div>
+                )}
                 <div className="footer-contact-row">
                   <span className="f-icon" aria-hidden="true">✉️</span>
                   <span>Email: </span>
@@ -41,18 +43,20 @@ export function Footer() {
                     {siteConfig.contact.email}
                   </a>
                 </div>
-                <div className="footer-contact-row">
-                  <span className="f-icon" aria-hidden="true">💬</span>
-                  <span>WhatsApp: </span>
-                  <a
-                    href={siteConfig.whatsapp.getWhatsAppUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="footer-contact-link"
-                  >
-                    {siteConfig.whatsapp.displayNumber}
-                  </a>
-                </div>
+                {siteConfig.whatsapp.isConfigured() && (
+                  <div className="footer-contact-row">
+                    <span className="f-icon" aria-hidden="true">💬</span>
+                    <span>WhatsApp: </span>
+                    <a
+                      href={siteConfig.whatsapp.getWhatsAppUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="footer-contact-link"
+                    >
+                      {siteConfig.whatsapp.displayNumber}
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
           </div>

@@ -75,7 +75,12 @@ export function About() {
                 <strong>{siteConfig.companyName}</strong>
                 <p>Office Address: {siteConfig.address.full}</p>
                 <p style={{ marginTop: '4px', fontSize: '0.8125rem' }}>
-                  Telephone: <a href={siteConfig.contact.phoneLink} style={{ color: 'var(--color-primary-navy)', fontWeight: 600 }}>{siteConfig.contact.phoneDisplay}</a> &bull; Email: <a href={siteConfig.contact.emailLink} style={{ color: 'var(--color-primary-navy)', fontWeight: 600 }}>{siteConfig.contact.email}</a>
+                  {siteConfig.contact.isConfigured() && (
+                    <>
+                      Telephone: <a href={siteConfig.contact.phoneLink} style={{ color: 'var(--color-primary-navy)', fontWeight: 600 }}>{siteConfig.contact.phoneDisplay}</a> &bull;{' '}
+                    </>
+                  )}
+                  Email: <a href={siteConfig.contact.emailLink} style={{ color: 'var(--color-primary-navy)', fontWeight: 600 }}>{siteConfig.contact.email}</a>
                 </p>
               </div>
             </div>

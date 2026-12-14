@@ -3,6 +3,7 @@ import { generatePoshComplianceTicketId } from '../services/ticketService.js';
 import { sendPoshComplianceNotification } from '../services/emailService.js';
 import { validatePoshComplianceEnquiry } from '../middleware/validatePoshComplianceEnquiry.js';
 import { enquiryRateLimiter } from '../middleware/rateLimiter.js';
+import { env } from '../config/env.js';
 
 const router = express.Router();
 
@@ -67,10 +68,13 @@ router.post(
           status: notificationResult.status
         });
 
+        const contactHint = env.CONTACT_PHONE_DISPLAY
+          ? `contact our Delhi office directly at ${env.CONTACT_PHONE_DISPLAY}.`
+          : 'contact our Delhi office directly.';
+
         return res.status(503).json({
           success: false,
-          message:
-            'Unable to deliver your POSH Compliance enquiry notification at this moment. Please try again shortly or contact our Delhi office directly at 9716132723.'
+          message: `Unable to deliver your POSH Compliance enquiry notification at this moment. Please try again shortly or ${contactHint}`
         });
       }
 
